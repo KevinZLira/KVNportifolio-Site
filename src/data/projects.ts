@@ -1,7 +1,6 @@
 import behance from "./behance.json";
 import studioDini from "./studio-dini.json";
 import brandingDocuments from "./branding-documents.json";
-import kvnSite from "./kvn-os.json";
 
 export type ProjectCategory =
   | "3D"
@@ -44,6 +43,7 @@ export interface Project {
   accent: string;
   yearLabel?: string;
   imageBackground?: "white";
+  artOnly?: boolean;
   cover: ProjectImage;
   sourceUrl?: string;
   sourceLabel?: string;
@@ -86,33 +86,42 @@ export const projects: Project[] = [
       "Estudos de modelagem, renderização e design de produto em 3D. Reúne PC Scifi, Lunoboy e Better experience for 3DS.",
     accent: "#ff2ec4",
     cover: {
-      src: "/images/projects/lunoboy/cover.webp",
-      alt: "Lunoboy — estudo de console portátil em 3D",
-      width: 800,
-      height: 450,
+      src: "/images/projects/pc-scifi/02.webp",
+      alt: "PC Scifi — render final do computador",
+      width: 1400,
+      height: 802,
     },
     sourceUrl: "https://www.behance.net/kevinlira5",
-    sections: behance.filter((section) => section.kind === "3D"),
+    sections: behance.filter((section) => section.kind === "3D").map((section) => section.id === "pc-scifi"
+      ? { ...section, images: [section.images[1], ...section.images.filter((_, index) => index !== 1)] }
+      : section),
   },
   {
     id: "003",
     slug: "brutalismo",
     title: "BRUTALISMO",
-    subtitle: "Artes gráficas, tipografia e composições experimentais",
+    subtitle: "",
     category: "DESIGN",
     year: 2023,
     tools: ["ILLUSTRATOR"],
-    description:
-      "Uma coleção de artes gráficas e explorações brutalistas. Reúne CHROMA, Medusa X Perseu, Aristóteles e seu pensamento empírico e Affliction.",
+    description: "",
+    artOnly: true,
     accent: "#ffd23f",
     cover: {
-      src: "/images/projects/affliction/01.webp",
-      alt: "Affliction — composição gráfica brutalista",
-      width: 1400,
-      height: 600,
+      src: "/images/projects/aristoteles/02.webp",
+      alt: "Empirical — arte brutalista de Aristóteles",
+      width: 1080,
+      height: 1080,
     },
     sourceUrl: "https://www.behance.net/kevinlira5",
-    sections: behance.filter((section) => section.kind === "DESIGN"),
+    sections: behance.filter((section) => section.kind === "DESIGN")
+      .sort((a, b) => Number(b.id === "aristoteles") - Number(a.id === "aristoteles"))
+      .map((section) => ({
+        ...section,
+        title: section.id === "aristoteles" ? "Empirical" : section.title,
+        description: "",
+        images: section.images.slice(1),
+      })),
   },
   {
     id: "004",
@@ -125,13 +134,13 @@ export const projects: Project[] = [
     description: studioDini.description,
     accent: "#eabb39",
     cover: {
-      src: "/images/projects/studio-dini/cover.webp",
-      alt: "Studio Dini — marca do estúdio com símbolo amarelo",
-      width: 800,
-      height: 450,
+      src: "/images/projects/studio-dini/prancha-09.webp",
+      alt: "Studio Dini — aplicação da marca com a moça e o dente-de-leão",
+      width: 1400,
+      height: 933,
     },
     sourceUrl: studioDini.sourceUrl,
-    sections: [studioDini],
+    sections: [{ ...studioDini, images: [studioDini.images[8], ...studioDini.images.filter((_, index) => index !== 8)] }],
     credits: [
       { name: "Equipe Studio Dini", role: "Criação coletiva" },
       {
@@ -140,26 +149,6 @@ export const projects: Project[] = [
         url: "https://www.behance.net/pedroaleixo3",
       },
     ],
-  },
-  {
-    id: "005",
-    slug: "kvn-os",
-    title: "KVN_OS",
-    subtitle: "Design e desenvolvimento deste portfólio",
-    category: "WEB",
-    year: 2026,
-    tools: ["REACT", "TYPESCRIPT", "CSS", "GSAP"],
-    description: kvnSite.description,
-    accent: "#80f425",
-    cover: {
-      src: "/images/projects/kvn-os/cover.webp",
-      alt: "KVN_OS — página inicial do portfólio de Kevin Lira",
-      width: 800,
-      height: 450,
-    },
-    sourceUrl: "https://kvnarchive.vercel.app/",
-    sourceLabel: "VISITAR O SITE ↗",
-    sections: [kvnSite],
   },
   {
     id: "006",
@@ -199,7 +188,7 @@ export const projects: Project[] = [
   },
 ];
 
-export const categories: (ProjectCategory | "ALL")[] = ["ALL", "3D", "DESIGN", "BRANDING", "WEB"];
+export const categories: (ProjectCategory | "ALL")[] = ["ALL", "3D", "DESIGN", "BRANDING"];
 
 export function getProjectBySlug(slug: string) {
   const targetSlug = slug === "artes-3d-brutalismo" ? "estudos-3d" : slug;

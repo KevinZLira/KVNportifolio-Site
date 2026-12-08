@@ -82,7 +82,7 @@ export default function ProjectPage() {
           <span>{project.category}</span>
           <span>{project.yearLabel ?? project.year}</span>
         </div>
-        <p className="project-subtitle t-mono">{project.subtitle}</p>
+        {project.subtitle && <p className="project-subtitle t-mono">{project.subtitle}</p>}
       </header>
 
       {project.category === "3D" ? (
@@ -105,7 +105,7 @@ export default function ProjectPage() {
         </>
       ) : <ProjectGallery key={project.id} project={project} />}
 
-      <details className="project-details">
+      {!project.artOnly && <details className="project-details">
         <summary className="t-mono">SOBRE O PROJETO, FERRAMENTAS E CRÉDITOS <span>+</span></summary>
       <div className="project-body">
         <section className="project-section">
@@ -147,7 +147,7 @@ export default function ProjectPage() {
         </section>
       </div>
 
-      </details>
+      </details>}
 
       <nav className="project-nav t-mono">
         <button

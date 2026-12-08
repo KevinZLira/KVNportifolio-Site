@@ -50,7 +50,7 @@ export default function ProjectGallery({ project }: { project: Project }) {
   }
 
   return (
-    <section className="project-carousel" aria-label={`Galeria de ${project.title}`} aria-roledescription="carrossel" onKeyDown={handleKeys}>
+    <section className={`project-carousel${project.artOnly ? " project-carousel--art" : ""}`} aria-label={`Galeria de ${project.title}`} aria-roledescription="carrossel" onKeyDown={handleKeys}>
       {project.sections.length > 1 && (
         <div className="gallery-sections t-mono" role="group" aria-label="Seções do projeto">
           {project.sections.map((section) => (
@@ -107,10 +107,10 @@ export default function ProjectGallery({ project }: { project: Project }) {
         )}
       </div>
 
-      <div className="gallery-caption t-mono">
+      {!project.artOnly && <div className="gallery-caption t-mono">
         <span>{slide.image ? slide.image.alt : slide.label}</span>
         <span className="gallery-hint">← → para navegar</span>
-      </div>
+      </div>}
 
       <div className="gallery-thumbnails" ref={strip} role="group" aria-label="Escolher prancha">
         {slides.map((item, slideIndex) => (
