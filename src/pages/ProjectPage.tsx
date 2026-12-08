@@ -95,6 +95,23 @@ export default function ProjectPage() {
               </li>
             ))}
           </ul>
+          {project.credits && (
+            <div className="project-credits">
+              <h2 className="t-mono project-section-title">CRÉDITOS</h2>
+              <ul className="project-credit-list t-mono">
+                {project.credits.map((credit) => (
+                  <li key={credit.name}>
+                    <span>{credit.role}</span>
+                    {credit.url ? (
+                      <a href={credit.url} target="_blank" rel="noopener noreferrer">{credit.name} ↗</a>
+                    ) : (
+                      <strong>{credit.name}</strong>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </section>
       </div>
 

@@ -224,6 +224,45 @@
   padding-bottom: 6px;
 }
 
+.project-credits {
+  margin-top: 2.4em;
+}
+
+.project-credit-list {
+  display: grid;
+  gap: 18px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.project-credit-list li {
+  display: grid;
+  gap: 4px;
+}
+
+.project-credit-list span {
+  color: var(--fg-dim);
+  font-size: 10px;
+}
+
+.project-credit-list strong {
+  font-weight: 400;
+}
+
+.project-credit-list a {
+  color: var(--primary);
+}
+
+.project-credit-list a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.project-credit-list a:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+}
+
 .project-nav {
   display: grid;
   grid-template-columns: 1fr 1fr;

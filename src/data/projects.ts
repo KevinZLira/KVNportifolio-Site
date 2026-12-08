@@ -1,4 +1,5 @@
 import behance from "./behance.json";
+import studioDini from "./studio-dini.json";
 
 export type ProjectCategory =
   | "DESIGN"
@@ -40,10 +41,11 @@ export interface Project {
   cover: ProjectImage;
   sourceUrl: string;
   sections: ProjectSection[];
+  credits?: { name: string; role: string; url?: string }[];
 }
 
-// Imported from Kevin Lira's public Behance portfolio. Each source retains
-// its own title, publication year, images and original video players.
+// Each Behance source retains its title, publication year and original media.
+// Collective work also carries explicit team and publication credits.
 export const projects: Project[] = [
   {
     id: "001",
@@ -84,6 +86,33 @@ export const projects: Project[] = [
     },
     sourceUrl: "https://www.behance.net/kevinlira5",
     sections: behance.slice(1),
+  },
+  {
+    id: "003",
+    slug: "studio-dini",
+    title: "STUDIO DINI",
+    subtitle: "Identidade visual — projeto coletivo do estúdio",
+    category: "BRANDING",
+    year: 2026,
+    tools: studioDini.tools,
+    description: studioDini.description,
+    accent: "#eabb39",
+    cover: {
+      src: "/images/projects/studio-dini/cover.webp",
+      alt: "Studio Dini — marca do estúdio com símbolo amarelo",
+      width: 800,
+      height: 450,
+    },
+    sourceUrl: studioDini.sourceUrl,
+    sections: [studioDini],
+    credits: [
+      { name: "Equipe Studio Dini", role: "Criação coletiva" },
+      {
+        name: "Pedro Aleixo",
+        role: "Publicação original no Behance",
+        url: "https://www.behance.net/pedroaleixo3",
+      },
+    ],
   },
 ];
 

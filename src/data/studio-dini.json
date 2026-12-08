@@ -1,0 +1,25 @@
+{
+  "id": "studio-dini",
+  "title": "Branding Studio Dini",
+  "description": "Identidade visual desenvolvida coletivamente pela equipe do Studio Dini, estúdio focado em branding e design gráfico. O projeto reúne marca, variações, paleta de cores, tipografia e aplicações.",
+  "sourceUrl": "https://www.behance.net/gallery/245222887/Branding-Studio-Dini",
+  "year": 2026,
+  "kind": "BRANDING",
+  "tools": [
+    "ILLUSTRATOR",
+    "PHOTOSHOP",
+    "FIGMA"
+  ],
+  "images": [
+    {
+      "src": "/images/projects/studio-dini/01.webp",
+      "alt": "Studio Dini — apresentação completa da identidade visual, com marca, cores, tipografia e aplicações",
+      "width": 1400,
+      "height": 11135,
+      "sourceUrl": "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/275ba7245222887.69a8d248aa7d4.jpg"
+    }
+  ],
+  "videos": [
+    "https://www-ccv.adobe.io/v1/player/ccv/SNob5wzrfAn/embed?api_key=behance1&bgcolor=%23191919"
+  ]
+}
