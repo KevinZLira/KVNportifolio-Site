@@ -2,6 +2,7 @@ import behance from "./behance.json";
 import studioDini from "./studio-dini.json";
 
 export type ProjectCategory =
+  | "3D"
   | "DESIGN"
   | "VIDEO"
   | "MOTION"
@@ -38,6 +39,7 @@ export interface Project {
   description: string;
   accent: string;
   yearLabel?: string;
+  imageBackground?: "white";
   cover: ProjectImage;
   sourceUrl: string;
   sections: ProjectSection[];
@@ -57,6 +59,7 @@ export const projects: Project[] = [
     tools: ["PHOTOSHOP", "ILLUSTRATOR"],
     description: behance[0].description,
     accent: "#6dffa8",
+    imageBackground: "white",
     cover: {
       src: "/images/projects/prateleira-infinita/cover.webp",
       alt: "Prateleira Infinita — identidade visual para RD Saúde",
@@ -68,15 +71,14 @@ export const projects: Project[] = [
   },
   {
     id: "002",
-    slug: "artes-3d-brutalismo",
-    title: "3D & BRUTALISMO",
-    subtitle: "Uma coleção de estudos 3D e artes gráficas",
-    category: "DESIGN",
+    slug: "estudos-3d",
+    title: "3D",
+    subtitle: "Modelagem, renderização e design de produto",
+    category: "3D",
     year: 2025,
-    yearLabel: "2023–2025",
-    tools: ["BLENDER", "ILLUSTRATOR"],
+    tools: ["BLENDER"],
     description:
-      "Uma coleção de explorações visuais: objetos e consoles em 3D, composições gráficas e artes brutalistas. Reúne PC Scifi, Lunoboy, Better experience for 3DS, CHROMA, Medusa X Perseu, Aristóteles e Affliction.",
+      "Estudos de modelagem, renderização e design de produto em 3D. Reúne PC Scifi, Lunoboy e Better experience for 3DS.",
     accent: "#ff2ec4",
     cover: {
       src: "/images/projects/lunoboy/cover.webp",
@@ -85,10 +87,30 @@ export const projects: Project[] = [
       height: 450,
     },
     sourceUrl: "https://www.behance.net/kevinlira5",
-    sections: behance.slice(1),
+    sections: behance.filter((section) => section.kind === "3D"),
   },
   {
     id: "003",
+    slug: "brutalismo",
+    title: "BRUTALISMO",
+    subtitle: "Artes gráficas, tipografia e composições experimentais",
+    category: "DESIGN",
+    year: 2023,
+    tools: ["ILLUSTRATOR"],
+    description:
+      "Uma coleção de artes gráficas e explorações brutalistas. Reúne CHROMA, Medusa X Perseu, Aristóteles e seu pensamento empírico e Affliction.",
+    accent: "#ffd23f",
+    cover: {
+      src: "/images/projects/affliction/01.webp",
+      alt: "Affliction — composição gráfica brutalista",
+      width: 1400,
+      height: 600,
+    },
+    sourceUrl: "https://www.behance.net/kevinlira5",
+    sections: behance.filter((section) => section.kind === "DESIGN"),
+  },
+  {
+    id: "004",
     slug: "studio-dini",
     title: "STUDIO DINI",
     subtitle: "Identidade visual — projeto coletivo do estúdio",
@@ -116,14 +138,15 @@ export const projects: Project[] = [
   },
 ];
 
-export const categories: (ProjectCategory | "ALL")[] = ["ALL", "DESIGN", "BRANDING"];
+export const categories: (ProjectCategory | "ALL")[] = ["ALL", "3D", "DESIGN", "BRANDING"];
 
 export function getProjectBySlug(slug: string) {
-  return projects.find((p) => p.slug === slug);
+  const targetSlug = slug === "artes-3d-brutalismo" ? "estudos-3d" : slug;
+  return projects.find((p) => p.slug === targetSlug);
 }
 
 export function getAdjacentProjects(slug: string) {
-  const idx = projects.findIndex((p) => p.slug === slug);
+  const idx = projects.findIndex((p) => p.id === getProjectBySlug(slug)?.id);
   const prev = projects[(idx - 1 + projects.length) % projects.length];
   const next = projects[(idx + 1) % projects.length];
   return { prev, next };

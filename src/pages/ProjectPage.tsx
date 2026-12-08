@@ -51,7 +51,7 @@ export default function ProjectPage() {
   }
 
   return (
-    <article className="project-page">
+    <article className={`project-page${project.imageBackground === "white" ? " project-page--white-boards" : ""}`}>
       <div className="project-path t-mono">/SYSTEM/WORK/PROJECT_{project.id}</div>
 
       <button
@@ -73,8 +73,8 @@ export default function ProjectPage() {
         <p className="project-subtitle t-mono">{project.subtitle}</p>
       </header>
 
-      <div className="project-media">
-        <img {...project.cover} fetchPriority="high" />
+      <div className="project-media" style={{ aspectRatio: `${project.cover.width} / ${project.cover.height}` }}>
+        <img src={project.cover.src} alt={project.cover.alt} width={project.cover.width} height={project.cover.height} fetchPriority="high" />
       </div>
 
       <div className="project-body">

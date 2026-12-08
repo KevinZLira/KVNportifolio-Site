@@ -168,6 +168,16 @@
   height: auto;
 }
 
+.project-page--white-boards .project-media,
+.project-page--white-boards .project-gallery-images .project-figure > a {
+  background: #fff;
+  padding: clamp(12px, 2vw, 24px);
+}
+
+.project-page--white-boards .project-media img {
+  object-fit: contain;
+}
+
 .project-figure figcaption {
   margin-top: 10px;
   font-size: 10px;
