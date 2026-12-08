@@ -4,7 +4,6 @@ import { getAdjacentProjects, getProjectBySlug } from "../data/projects";
 import { useSystem } from "../state/SystemContext";
 import { useTransition } from "../state/TransitionContext";
 import { sfx } from "../lib/sound";
-import MediaPreview from "../components/Media/MediaPreview";
 import "./ProjectPage.css";
 
 export default function ProjectPage() {
@@ -18,7 +17,8 @@ export default function ProjectPage() {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
     setSectionLabel(project ? `PROJECT_${project.id}` : "FILE_NOT_FOUND");
-  }, [project, setSectionLabel]);
+    setCursorMode({ kind: "default" });
+  }, [project, setSectionLabel, setCursorMode]);
 
   if (!project) {
     return (
@@ -67,23 +67,23 @@ export default function ProjectPage() {
         <span className="project-tag t-mono">PROJECT FILE</span>
         <h1 className="project-title t-display">{project.title}</h1>
         <div className="project-meta t-mono">
-          <span>{project.category} / MOTION DESIGN</span>
-          <span>{project.year}</span>
+          <span>{project.category}</span>
+          <span>{project.yearLabel ?? project.year}</span>
         </div>
+        <p className="project-subtitle t-mono">{project.subtitle}</p>
       </header>
 
-      <div
-        className="project-media"
-        onMouseEnter={() => setCursorMode({ kind: "busy", label: "VIEW SEQUENCE" })}
-        onMouseLeave={() => setCursorMode({ kind: "default" })}
-      >
-        <MediaPreview accent={project.accent} id={project.id} label={project.title} />
+      <div className="project-media">
+        <img {...project.cover} fetchPriority="high" />
       </div>
 
       <div className="project-body">
         <section className="project-section">
           <h2 className="t-mono project-section-title">DESCRIPTION</h2>
           <p className="project-desc t-mono">{project.description}</p>
+          <a className="project-source t-mono" href={project.sourceUrl} target="_blank" rel="noopener noreferrer">
+            VER NO BEHANCE ↗
+          </a>
         </section>
 
         <section className="project-section">
@@ -96,6 +96,58 @@ export default function ProjectPage() {
             ))}
           </ul>
         </section>
+      </div>
+
+      {project.sections.length > 1 && (
+        <nav className="project-index t-mono" aria-label="Trabalhos da coleção">
+          <span className="project-section-title">NESTA COLEÇÃO</span>
+          {project.sections.map((section) => (
+            <a key={section.id} href={`#${section.id}`}>{section.title} <span>↘</span></a>
+          ))}
+        </nav>
+      )}
+
+      <div className="project-gallery">
+        {project.sections.map((section, sectionIndex) => (
+          <section key={section.id} id={section.id} className="project-gallery-section" aria-labelledby={`${section.id}-title`}>
+            <header className="project-gallery-header">
+              <span className="project-tag t-mono">
+                {String(sectionIndex + 1).padStart(2, "0")} / {section.kind} / {section.year}
+              </span>
+              <h2 id={`${section.id}-title`} className="t-display">{section.title}</h2>
+              <p className="project-desc t-mono">{section.description}</p>
+            </header>
+            <div className="project-gallery-images">
+              {section.images.map((image, index) => (
+                <figure key={image.src} className="project-figure">
+                  <a href={image.src} target="_blank" rel="noopener noreferrer" aria-label={`Ampliar: ${image.alt}`}>
+                    <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" />
+                  </a>
+                  <figcaption className="t-mono">
+                    {section.title} / {String(index + 1).padStart(2, "0")}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+            {section.videos.map((src, index) => (
+              <figure key={src} className="project-figure">
+                <div className="project-video">
+                  <iframe
+                    src={src}
+                    title={`${section.title} — vídeo ${index + 1}`}
+                    loading="lazy"
+                    allow="autoplay; fullscreen; picture-in-picture"
+                    allowFullScreen
+                  />
+                </div>
+                <figcaption className="t-mono">{section.title} / VÍDEO {String(index + 1).padStart(2, "0")}</figcaption>
+              </figure>
+            ))}
+            <a className="project-source t-mono" href={section.sourceUrl} target="_blank" rel="noopener noreferrer">
+              PROJETO ORIGINAL NO BEHANCE ↗
+            </a>
+          </section>
+        ))}
       </div>
 
       <nav className="project-nav t-mono">

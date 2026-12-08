@@ -1,6 +1,7 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useSectionLabel } from "../hooks/useSectionLabel";
 import { getHeroVideoSrc, shouldSkipHeroVideoAutoplay } from "../lib/heroVideoSrc";
+import { useSystem } from "../state/SystemContext";
 import "./MinimalHero.css";
 
 // MINIMAL_HERO — the editorial/typography-led revision of ArtifactHero.
@@ -31,13 +32,21 @@ const SPECIALTIES = ["DESIGN", "MOTION", "3D", "VIDEO"];
 export default function MinimalHero() {
   const sectionRef = useSectionLabel<HTMLElement>("KVN_SYSTEM");
   const logoRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [videoPlaying, setVideoPlaying] = useState(false);
+  const { systemState } = useSystem();
 
-  // Read once at mount — not reactive, matching the matchMedia checks used
-  // elsewhere in this codebase. Autoplay is skipped (poster frame only)
-  // under reduced motion and on coarse/narrow (mobile) viewports, where a
-  // multi-MB video loop is a poor use of a mobile data connection.
+  // Reduced motion starts with the poster. A visible control also lets
+  // visitors start playback when their browser blocks muted autoplay.
   const skipAutoplay = shouldSkipHeroVideoAutoplay();
   const videoSrc = getHeroVideoSrc();
+
+  useEffect(() => {
+    if (systemState !== "ONLINE" || skipAutoplay) return;
+    // Retry after ENTER SYSTEM, when the page becomes visible. Browsers
+    // can suspend autoplay while the boot screen covers the video.
+    void videoRef.current?.play().catch(() => {});
+  }, [systemState, skipAutoplay]);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -94,6 +103,7 @@ export default function MinimalHero() {
   return (
     <section ref={sectionRef} id="hero" className="minimal-hero">
       <video
+        ref={videoRef}
         className="mh-video-bg"
         src={videoSrc}
         poster="/video/hero-bg-poster.jpg"
@@ -103,6 +113,8 @@ export default function MinimalHero() {
         playsInline
         preload="auto"
         aria-hidden="true"
+        onPlay={() => setVideoPlaying(true)}
+        onPause={() => setVideoPlaying(false)}
       />
       <div className="mh-video-scrim" aria-hidden="true" />
 
@@ -139,6 +151,19 @@ export default function MinimalHero() {
           </span>
           <span className="mh-cta-bracket">]</span>
         </a>
+        <button
+          type="button"
+          className="mh-video-toggle t-mono"
+          aria-label={videoPlaying ? "Pausar vídeo de fundo" : "Reproduzir vídeo de fundo"}
+          onClick={() => {
+            const video = videoRef.current;
+            if (!video) return;
+            if (video.paused) void video.play().catch(() => {});
+            else video.pause();
+          }}
+        >
+          {videoPlaying ? "Ⅱ PAUSE BACKGROUND" : "▶ PLAY BACKGROUND"}
+        </button>
       </div>
 
       <span className="mh-detail mh-detail-left t-mono">AVAILABLE FOR SELECTED CONTRACTS</span>

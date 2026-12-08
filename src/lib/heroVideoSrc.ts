@@ -21,15 +21,14 @@ export function isHiResDisplay(): boolean {
 }
 
 export function getHeroVideoSrc(): string {
+  if (typeof window !== "undefined" && window.matchMedia("(max-width: 640px), (hover: none)").matches) {
+    return HERO_VIDEO_1080P;
+  }
   return isHiResDisplay() ? HERO_VIDEO_4K : HERO_VIDEO_1080P;
 }
 
-/** Same gating MinimalHero uses for its own autoplay — no point warming up
- * a video loop that won't autoplay anyway (reduced motion / mobile). */
+/** Respect reduced motion; mobile devices can play the muted 1080p loop. */
 export function shouldSkipHeroVideoAutoplay(): boolean {
   if (typeof window === "undefined") return true;
-  return (
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-    window.matchMedia("(max-width: 640px), (hover: none)").matches
-  );
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }

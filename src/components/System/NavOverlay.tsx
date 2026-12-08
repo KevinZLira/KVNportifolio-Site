@@ -16,7 +16,7 @@ interface NavItem {
 const ITEMS: NavItem[] = [
   { index: "00", label: "SYSTEM", target: "hero" },
   { index: "01", label: "WORK", target: "work" },
-  { index: "02", label: "VIDEO", target: "work", filter: "VIDEO" },
+  { index: "02", label: "BRANDING", target: "work", filter: "BRANDING" },
   { index: "03", label: "DESIGN", target: "work", filter: "DESIGN" },
   { index: "04", label: "ABOUT", target: "about" },
   { index: "05", label: "CONTACT", target: "contact" },
