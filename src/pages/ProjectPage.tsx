@@ -16,7 +16,11 @@ export default function ProjectPage() {
   const project = getProjectBySlug(slug);
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+    const section = project?.category === "3D"
+      ? document.getElementById(window.location.hash.slice(1))
+      : null;
+    if (section) section.scrollIntoView({ behavior: "instant" as ScrollBehavior });
+    else window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
     setSectionLabel(project ? `PROJECT_${project.id}` : "FILE_NOT_FOUND");
     setCursorMode({ kind: "default" });
   }, [project, setSectionLabel, setCursorMode]);
@@ -81,7 +85,25 @@ export default function ProjectPage() {
         <p className="project-subtitle t-mono">{project.subtitle}</p>
       </header>
 
-      <ProjectGallery key={project.id} project={project} />
+      {project.category === "3D" ? (
+        <>
+          <nav className="project-banner-index t-mono" aria-label="Projetos da coleção 3D">
+            {project.sections.map((section) => <a key={section.id} href={`#${section.id}`}>{section.title} <span>↘</span></a>)}
+          </nav>
+          <div className="project-banners">
+            {project.sections.map((section, index) => (
+              <section className="project-banner" id={section.id} key={section.id} aria-labelledby={`${section.id}-heading`}>
+                <header className="project-banner-head">
+                  <span className="project-tag t-mono">{String(index + 1).padStart(2, "0")} / {String(project.sections.length).padStart(2, "0")}</span>
+                  <h2 className="t-display" id={`${section.id}-heading`}>{section.title}</h2>
+                  <p className="project-desc t-mono">{section.description}</p>
+                </header>
+                <ProjectGallery project={{ ...project, title: section.title, sections: [section] }} />
+              </section>
+            ))}
+          </div>
+        </>
+      ) : <ProjectGallery key={project.id} project={project} />}
 
       <details className="project-details">
         <summary className="t-mono">SOBRE O PROJETO, FERRAMENTAS E CRÉDITOS <span>+</span></summary>

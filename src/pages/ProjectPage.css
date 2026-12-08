@@ -92,6 +92,35 @@
   outline-offset: 5px;
 }
 
+.project-banner-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.project-banner-index a {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--line-strong);
+  color: var(--fg-dim);
+  font-size: 11px;
+}
+
+.project-banner-index a:hover { color: var(--primary); border-color: var(--primary); }
+.project-banner-index a:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+.project-banners { display: grid; gap: 28px; }
+.project-banner { min-width: 0; scroll-margin-top: 80px; border: 1px solid var(--line-strong); padding: clamp(12px, 2vw, 24px); }
+.project-banner-head { margin-bottom: 12px; }
+.project-banner-head h2 { margin: 8px 0; font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.1; overflow-wrap: anywhere; }
+.project-banner-head .project-desc { margin: 0; font-size: 12px; }
+.project-banner .gallery-stage { height: clamp(240px, 42dvh, 480px); }
+.project-banner .gallery-section-name { display: none; }
+.project-banner .gallery-toolbar { justify-content: flex-end; }
+
 .project-body {
   display: grid;
   grid-template-columns: 1fr 260px;
