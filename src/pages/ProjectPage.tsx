@@ -81,9 +81,11 @@ export default function ProjectPage() {
         <section className="project-section">
           <h2 className="t-mono project-section-title">DESCRIPTION</h2>
           <p className="project-desc t-mono">{project.description}</p>
-          <a className="project-source t-mono" href={project.sourceUrl} target="_blank" rel="noopener noreferrer">
-            VER NO BEHANCE ↗
-          </a>
+          {project.sourceUrl && (
+            <a className="project-source t-mono" href={project.sourceUrl} target="_blank" rel="noopener noreferrer">
+              {project.sourceLabel ?? "VER NO BEHANCE ↗"}
+            </a>
+          )}
         </section>
 
         <section className="project-section">
@@ -138,7 +140,7 @@ export default function ProjectPage() {
               {section.images.map((image, index) => (
                 <figure key={image.src} className="project-figure">
                   <a href={image.src} target="_blank" rel="noopener noreferrer" aria-label={`Ampliar: ${image.alt}`}>
-                    <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" />
+                    <img src={image.src} alt={image.alt} width={image.width} height={image.height} style={{ maxWidth: image.width }} loading="lazy" decoding="async" />
                   </a>
                   <figcaption className="t-mono">
                     {section.title} / {String(index + 1).padStart(2, "0")}
@@ -160,9 +162,11 @@ export default function ProjectPage() {
                 <figcaption className="t-mono">{section.title} / VÍDEO {String(index + 1).padStart(2, "0")}</figcaption>
               </figure>
             ))}
-            <a className="project-source t-mono" href={section.sourceUrl} target="_blank" rel="noopener noreferrer">
-              PROJETO ORIGINAL NO BEHANCE ↗
-            </a>
+            {section.sourceUrl && (
+              <a className="project-source t-mono" href={section.sourceUrl} target="_blank" rel="noopener noreferrer">
+                {section.sourceLabel ?? "PROJETO ORIGINAL NO BEHANCE ↗"}
+              </a>
+            )}
           </section>
         ))}
       </div>

@@ -1,0 +1,36 @@
+{
+  "id": "kvn-os-interface",
+  "title": "KVN_OS — portfólio digital",
+  "description": "Design e desenvolvimento do portfólio digital de Kevin Lira. A interface parte da linguagem de um sistema operacional, com tipografia técnica, efeitos de monitor CRT, vídeo de fundo e um arquivo navegável de projetos. O layout reúne identidade visual, interação e adaptação para desktop e celular.",
+  "sourceUrl": "https://kvnarchive.vercel.app/",
+  "sourceLabel": "ABRIR O SITE ↗",
+  "year": 2026,
+  "kind": "WEB",
+  "tools": [
+    "REACT",
+    "TYPESCRIPT",
+    "CSS",
+    "GSAP"
+  ],
+  "images": [
+    {
+      "src": "/images/projects/kvn-os/desktop.webp",
+      "alt": "Página inicial do KVN_OS em desktop, com o logotipo e a apresentação do designer",
+      "width": 1270,
+      "height": 714
+    },
+    {
+      "src": "/images/projects/kvn-os/arquivo.webp",
+      "alt": "Arquivo de projetos do KVN_OS com filtros por categoria",
+      "width": 1270,
+      "height": 714
+    },
+    {
+      "src": "/images/projects/kvn-os/mobile.webp",
+      "alt": "Página inicial do KVN_OS adaptada para celular",
+      "width": 380,
+      "height": 822
+    }
+  ],
+  "videos": []
+}

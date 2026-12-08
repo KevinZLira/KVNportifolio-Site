@@ -67,8 +67,7 @@ export default function MinimalHero() {
       { selector: ".mh-message", depth: 7 },
       { selector: ".mh-specialties", depth: 5 },
       { selector: ".mh-cta", depth: 5 },
-      { selector: ".mh-detail-left", depth: 3 },
-      { selector: ".mh-detail-right", depth: 3 },
+      { selector: ".mh-availability", depth: 3 },
     ];
     const parallaxEls = PARALLAX_TARGETS.map(({ selector, depth }) => {
       const el = section.querySelector<HTMLElement>(selector);
@@ -125,49 +124,54 @@ export default function MinimalHero() {
         </span>
 
         <div className="mh-logo" ref={logoRef}>
-          <img src="/logo-kvn.svg" alt="KVN" />
+          <img src="/logo-kvn-tight.svg" alt="KVN" />
         </div>
 
-        <p className="mh-message t-display">INDEPENDENT CREATIVE OPERATOR</p>
+        <div className="mh-intro">
+          <p className="mh-message t-display">INDEPENDENT CREATIVE OPERATOR</p>
 
-        <p className="mh-specialties t-mono">
-          {SPECIALTIES.map((s, i) => (
-            <span key={s} className="mh-specialty">
-              {s}
-              {i < SPECIALTIES.length - 1 && (
-                <span className="mh-specialty-sep" aria-hidden="true">
-                  /
-                </span>
-              )}
+          <p className="mh-specialties t-mono">
+            {SPECIALTIES.map((s, i) => (
+              <span key={s} className="mh-specialty">
+                {s}
+                {i < SPECIALTIES.length - 1 && (
+                  <span className="mh-specialty-sep" aria-hidden="true">
+                    /
+                  </span>
+                )}
+              </span>
+            ))}
+          </p>
+        </div>
+
+        <div className="mh-actions">
+          <a href="#work" className="mh-cta t-mono">
+            <span className="mh-cta-bracket">[</span>
+            <span className="mh-cta-label">ENTER ARCHIVE</span>
+            <span className="mh-cta-arrow" aria-hidden="true">
+              →
             </span>
-          ))}
+            <span className="mh-cta-bracket">]</span>
+          </a>
+          <button
+            type="button"
+            className="mh-video-toggle t-mono"
+            aria-label={videoPlaying ? "Pausar vídeo de fundo" : "Reproduzir vídeo de fundo"}
+            onClick={() => {
+              const video = videoRef.current;
+              if (!video) return;
+              if (video.paused) void video.play().catch(() => {});
+              else video.pause();
+            }}
+          >
+            {videoPlaying ? "Ⅱ PAUSE BACKGROUND" : "▶ PLAY BACKGROUND"}
+          </button>
+        </div>
+        <p className="mh-availability t-mono">
+          <span>AVAILABLE FOR SELECTED CONTRACTS</span>
+          <span className="mh-year">2026</span>
         </p>
-
-        <a href="#work" className="mh-cta t-mono">
-          <span className="mh-cta-bracket">[</span>
-          <span className="mh-cta-label">ENTER ARCHIVE</span>
-          <span className="mh-cta-arrow" aria-hidden="true">
-            →
-          </span>
-          <span className="mh-cta-bracket">]</span>
-        </a>
-        <button
-          type="button"
-          className="mh-video-toggle t-mono"
-          aria-label={videoPlaying ? "Pausar vídeo de fundo" : "Reproduzir vídeo de fundo"}
-          onClick={() => {
-            const video = videoRef.current;
-            if (!video) return;
-            if (video.paused) void video.play().catch(() => {});
-            else video.pause();
-          }}
-        >
-          {videoPlaying ? "Ⅱ PAUSE BACKGROUND" : "▶ PLAY BACKGROUND"}
-        </button>
       </div>
-
-      <span className="mh-detail mh-detail-left t-mono">AVAILABLE FOR SELECTED CONTRACTS</span>
-      <span className="mh-detail mh-detail-right t-mono">2026</span>
     </section>
   );
 }

@@ -1,0 +1,282 @@
+{
+  "koakatu": {
+    "identity": {
+      "id": "koakatu-identidade",
+      "title": "Identidade visual",
+      "description": "Identidade visual para uma marca de culinária regional do Norte do Brasil, inspirada na cultura e na biodiversidade da Amazônia. A marca combina os pilares misterioso, amigável e diferente em um sistema de logo, grafismos, cores e tipografia.",
+      "year": 2024,
+      "kind": "BRANDING",
+      "tools": [],
+      "images": [
+        {
+          "src": "/images/projects/koakatu/identidade-03.webp",
+          "alt": "Koakatu — identidade visual — página 3",
+          "width": 1800,
+          "height": 1273,
+          "sourceDocument": "Koakatu.pdf",
+          "sourcePage": 3
+        },
+        {
+          "src": "/images/projects/koakatu/identidade-05.webp",
+          "alt": "Koakatu — identidade visual — página 5",
+          "width": 1800,
+          "height": 1273,
+          "sourceDocument": "Koakatu.pdf",
+          "sourcePage": 5
+        },
+        {
+          "src": "/images/projects/koakatu/identidade-06.webp",
+          "alt": "Koakatu — identidade visual — página 6",
+          "width": 1800,
+          "height": 1273,
+          "sourceDocument": "Koakatu.pdf",
+          "sourcePage": 6
+        },
+        {
+          "src": "/images/projects/koakatu/identidade-07.webp",
+          "alt": "Koakatu — identidade visual — página 7",
+          "width": 1800,
+          "height": 1273,
+          "sourceDocument": "Koakatu.pdf",
+          "sourcePage": 7
+        },
+        {
+          "src": "/images/projects/koakatu/identidade-13.webp",
+          "alt": "Koakatu — identidade visual — página 13",
+          "width": 1800,
+          "height": 1273,
+          "sourceDocument": "Koakatu.pdf",
+          "sourcePage": 13
+        },
+        {
+          "src": "/images/projects/koakatu/identidade-15.webp",
+          "alt": "Koakatu — identidade visual — página 15",
+          "width": 1800,
+          "height": 1273,
+          "sourceDocument": "Koakatu.pdf",
+          "sourcePage": 15
+        },
+        {
+          "src": "/images/projects/koakatu/identidade-16.webp",
+          "alt": "Koakatu — identidade visual — página 16",
+          "width": 1800,
+          "height": 1273,
+          "sourceDocument": "Koakatu.pdf",
+          "sourcePage": 16
+        }
+      ],
+      "videos": []
+    },
+    "mockups": {
+      "id": "koakatu-aplicacoes",
+      "title": "Aplicações da marca",
+      "description": "Aplicações da identidade visual em interiores, comunicação do restaurante, cardápio e fachada.",
+      "year": 2024,
+      "kind": "BRANDING",
+      "tools": [],
+      "images": [
+        {
+          "src": "/images/projects/koakatu/mockup-01.webp",
+          "alt": "Koakatu — mockup amazonia",
+          "width": 1120,
+          "height": 1405,
+          "sourceDocument": "Koakatu.pdf",
+          "restoration": "Upscale e restauração com geração de imagens do ChatGPT"
+        },
+        {
+          "src": "/images/projects/koakatu/mockup-02.webp",
+          "alt": "Koakatu — mockup cultura amazonica",
+          "width": 1120,
+          "height": 1405,
+          "sourceDocument": "Koakatu.pdf",
+          "restoration": "Upscale e restauração com geração de imagens do ChatGPT"
+        },
+        {
+          "src": "/images/projects/koakatu/mockup-03.webp",
+          "alt": "Koakatu — mockup cavalete",
+          "width": 1536,
+          "height": 1024,
+          "sourceDocument": "Koakatu.pdf",
+          "restoration": "Upscale e restauração com geração de imagens do ChatGPT"
+        },
+        {
+          "src": "/images/projects/koakatu/mockup-04.webp",
+          "alt": "Koakatu — mockup cardapio",
+          "width": 1535,
+          "height": 1025,
+          "sourceDocument": "Koakatu.pdf",
+          "restoration": "Upscale e restauração com geração de imagens do ChatGPT"
+        },
+        {
+          "src": "/images/projects/koakatu/mockup-05.webp",
+          "alt": "Koakatu — mockup fachada",
+          "width": 1536,
+          "height": 1024,
+          "sourceDocument": "Koakatu.pdf",
+          "restoration": "Upscale e restauração com geração de imagens do ChatGPT"
+        }
+      ],
+      "videos": []
+    }
+  },
+  "caravela": {
+    "panorama": {
+      "id": "caravela-panorama",
+      "title": "Panorama de branding",
+      "description": "Estudo de branding para uma marca de moda resort e casual praiana. A apresentação reúne evolução da marca, referências de mercado, público e posicionamento, com inspiração no universo náutico.",
+      "year": 2025,
+      "kind": "BRANDING",
+      "tools": [],
+      "images": [
+        {
+          "src": "/images/projects/caravela/panorama-01.webp",
+          "alt": "Caravela — panorama de branding — página 1",
+          "width": 1800,
+          "height": 1013,
+          "sourceDocument": "Apresentação de panorama Caravela.pdf",
+          "sourcePage": 1
+        },
+        {
+          "src": "/images/projects/caravela/panorama-02.webp",
+          "alt": "Caravela — panorama de branding — página 2",
+          "width": 1800,
+          "height": 1013,
+          "sourceDocument": "Apresentação de panorama Caravela.pdf",
+          "sourcePage": 2
+        },
+        {
+          "src": "/images/projects/caravela/panorama-03.webp",
+          "alt": "Caravela — panorama de branding — página 3",
+          "width": 1800,
+          "height": 1013,
+          "sourceDocument": "Apresentação de panorama Caravela.pdf",
+          "sourcePage": 3
+        },
+        {
+          "src": "/images/projects/caravela/panorama-04.webp",
+          "alt": "Caravela — panorama de branding — página 4",
+          "width": 1800,
+          "height": 1013,
+          "sourceDocument": "Apresentação de panorama Caravela.pdf",
+          "sourcePage": 4
+        },
+        {
+          "src": "/images/projects/caravela/panorama-05.webp",
+          "alt": "Caravela — panorama de branding — página 5",
+          "width": 1800,
+          "height": 1013,
+          "sourceDocument": "Apresentação de panorama Caravela.pdf",
+          "sourcePage": 5
+        },
+        {
+          "src": "/images/projects/caravela/panorama-06.webp",
+          "alt": "Caravela — panorama de branding — página 6",
+          "width": 1800,
+          "height": 1013,
+          "sourceDocument": "Apresentação de panorama Caravela.pdf",
+          "sourcePage": 6
+        },
+        {
+          "src": "/images/projects/caravela/panorama-08.webp",
+          "alt": "Caravela — panorama de branding — página 8",
+          "width": 1800,
+          "height": 1013,
+          "sourceDocument": "Apresentação de panorama Caravela.pdf",
+          "sourcePage": 8
+        }
+      ],
+      "videos": []
+    },
+    "mockups": {
+      "id": "caravela-aplicacoes",
+      "title": "Aplicações e mockups",
+      "description": "Aplicações selecionadas do brandbook: comunicação da marca, embalagens, materiais impressos, etiquetas e presença digital.",
+      "year": 2025,
+      "kind": "BRANDING",
+      "tools": [],
+      "images": [
+        {
+          "src": "/images/projects/caravela/aplicacoes-01.webp",
+          "alt": "Caravela — aplicação da identidade visual — página 1",
+          "width": 1800,
+          "height": 1273,
+          "sourceDocument": "Ultima versão Branding book caravela.pdf",
+          "sourcePage": 1
+        },
+        {
+          "src": "/images/projects/caravela/aplicacoes-15.webp",
+          "alt": "Caravela — aplicação da identidade visual — página 15",
+          "width": 1800,
+          "height": 1273,
+          "sourceDocument": "Ultima versão Branding book caravela.pdf",
+          "sourcePage": 15
+        },
+        {
+          "src": "/images/projects/caravela/aplicacoes-25.webp",
+          "alt": "Caravela — aplicação da identidade visual — página 25",
+          "width": 1800,
+          "height": 1273,
+          "sourceDocument": "Ultima versão Branding book caravela.pdf",
+          "sourcePage": 25
+        },
+        {
+          "src": "/images/projects/caravela/aplicacoes-26.webp",
+          "alt": "Caravela — aplicação da identidade visual — página 26",
+          "width": 1800,
+          "height": 1273,
+          "sourceDocument": "Ultima versão Branding book caravela.pdf",
+          "sourcePage": 26
+        },
+        {
+          "src": "/images/projects/caravela/aplicacoes-27.webp",
+          "alt": "Caravela — aplicação da identidade visual — página 27",
+          "width": 1800,
+          "height": 1273,
+          "sourceDocument": "Ultima versão Branding book caravela.pdf",
+          "sourcePage": 27
+        },
+        {
+          "src": "/images/projects/caravela/aplicacoes-28.webp",
+          "alt": "Caravela — aplicação da identidade visual — página 28",
+          "width": 1800,
+          "height": 1273,
+          "sourceDocument": "Ultima versão Branding book caravela.pdf",
+          "sourcePage": 28
+        },
+        {
+          "src": "/images/projects/caravela/aplicacoes-29.webp",
+          "alt": "Caravela — aplicação da identidade visual — página 29",
+          "width": 1800,
+          "height": 1273,
+          "sourceDocument": "Ultima versão Branding book caravela.pdf",
+          "sourcePage": 29
+        },
+        {
+          "src": "/images/projects/caravela/aplicacoes-30.webp",
+          "alt": "Caravela — aplicação da identidade visual — página 30",
+          "width": 1800,
+          "height": 1273,
+          "sourceDocument": "Ultima versão Branding book caravela.pdf",
+          "sourcePage": 30
+        },
+        {
+          "src": "/images/projects/caravela/aplicacoes-31.webp",
+          "alt": "Caravela — aplicação da identidade visual — página 31",
+          "width": 1800,
+          "height": 1273,
+          "sourceDocument": "Ultima versão Branding book caravela.pdf",
+          "sourcePage": 31
+        },
+        {
+          "src": "/images/projects/caravela/aplicacoes-32.webp",
+          "alt": "Caravela — aplicação da identidade visual — página 32",
+          "width": 1800,
+          "height": 1273,
+          "sourceDocument": "Ultima versão Branding book caravela.pdf",
+          "sourcePage": 32
+        }
+      ],
+      "videos": []
+    }
+  }
+}

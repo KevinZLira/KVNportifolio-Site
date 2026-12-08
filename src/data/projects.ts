@@ -1,8 +1,11 @@
 import behance from "./behance.json";
 import studioDini from "./studio-dini.json";
+import brandingDocuments from "./branding-documents.json";
+import kvnSite from "./kvn-os.json";
 
 export type ProjectCategory =
   | "3D"
+  | "WEB"
   | "DESIGN"
   | "VIDEO"
   | "MOTION"
@@ -20,7 +23,8 @@ export interface ProjectSection {
   id: string;
   title: string;
   description: string;
-  sourceUrl: string;
+  sourceUrl?: string;
+  sourceLabel?: string;
   year: number;
   kind: string;
   tools: string[];
@@ -41,7 +45,8 @@ export interface Project {
   yearLabel?: string;
   imageBackground?: "white";
   cover: ProjectImage;
-  sourceUrl: string;
+  sourceUrl?: string;
+  sourceLabel?: string;
   sections: ProjectSection[];
   credits?: { name: string; role: string; url?: string }[];
 }
@@ -136,9 +141,65 @@ export const projects: Project[] = [
       },
     ],
   },
+  {
+    id: "005",
+    slug: "kvn-os",
+    title: "KVN_OS",
+    subtitle: "Design e desenvolvimento deste portfólio",
+    category: "WEB",
+    year: 2026,
+    tools: ["REACT", "TYPESCRIPT", "CSS", "GSAP"],
+    description: kvnSite.description,
+    accent: "#80f425",
+    cover: {
+      src: "/images/projects/kvn-os/cover.webp",
+      alt: "KVN_OS — página inicial do portfólio de Kevin Lira",
+      width: 800,
+      height: 450,
+    },
+    sourceUrl: "https://kvnarchive.vercel.app/",
+    sourceLabel: "VISITAR O SITE ↗",
+    sections: [kvnSite],
+  },
+  {
+    id: "006",
+    slug: "koakatu",
+    title: "KOAKATU",
+    subtitle: "Identidade visual para a culinária do Norte do Brasil",
+    category: "BRANDING",
+    year: 2024,
+    tools: ["ILLUSTRATOR"],
+    description: brandingDocuments.koakatu.identity.description,
+    accent: "#1d9f8b",
+    cover: {
+      src: "/images/projects/koakatu/cover.webp",
+      alt: "Koakatu — identidade visual em verde e creme",
+      width: 800,
+      height: 450,
+    },
+    sections: [brandingDocuments.koakatu.identity, brandingDocuments.koakatu.mockups],
+  },
+  {
+    id: "007",
+    slug: "caravela",
+    title: "CARAVELA",
+    subtitle: "Branding para moda resort e casual praiana",
+    category: "BRANDING",
+    year: 2025,
+    tools: ["CANVA", "INDESIGN"],
+    description: brandingDocuments.caravela.panorama.description,
+    accent: "#f0f1d3",
+    cover: {
+      src: "/images/projects/caravela/cover.webp",
+      alt: "Caravela — estudo de branding para uma marca de moda",
+      width: 800,
+      height: 450,
+    },
+    sections: [brandingDocuments.caravela.panorama, brandingDocuments.caravela.mockups],
+  },
 ];
 
-export const categories: (ProjectCategory | "ALL")[] = ["ALL", "3D", "DESIGN", "BRANDING"];
+export const categories: (ProjectCategory | "ALL")[] = ["ALL", "3D", "DESIGN", "BRANDING", "WEB"];
 
 export function getProjectBySlug(slug: string) {
   const targetSlug = slug === "artes-3d-brutalismo" ? "estudos-3d" : slug;

@@ -45,8 +45,8 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: clamp(24px, 2.6vw, 46px);
-  max-width: clamp(600px, 55vw, 1100px);
+  gap: 20px;
+  width: min(100%, 760px);
   text-align: left;
 }
 
@@ -81,6 +81,7 @@
 
 .mh-logo {
   display: flex;
+  width: 100%;
   will-change: transform, filter;
   /* transform/filter here are the JS proximity + mini-parallax effect
      below; the transition is what makes the drift ease rather than snap
@@ -91,9 +92,22 @@
 }
 
 .mh-logo img {
-  height: clamp(120px, 11vw, 340px);
-  width: auto;
+  width: min(100%, clamp(320px, 50vw, 760px));
+  height: auto;
   display: block;
+}
+
+
+.mh-intro {
+  display: grid;
+  gap: 10px;
+}
+
+.mh-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 24px;
 }
 
 .mh-message {
@@ -110,9 +124,10 @@
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  gap: 12px;
-  font-size: 13px;
-  letter-spacing: 0.24em;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  letter-spacing: 0.18em;
   color: var(--fg-dim);
   transition: transform 0.4s ease-out;
 }
@@ -120,7 +135,7 @@
 .mh-specialty {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
   transition: color 0.25s ease;
 }
 
@@ -136,7 +151,8 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  margin-top: 7px;
+  margin-top: 0;
+  min-height: 44px;
   font-size: 14px;
   letter-spacing: 0.14em;
   color: var(--fg-dim);
@@ -177,24 +193,21 @@
   transform: translateX(4px);
 }
 
-.mh-detail {
-  position: absolute;
-  z-index: 1;
-  bottom: 34px;
-  font-size: 11px;
-  letter-spacing: 0.14em;
+.mh-availability {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin: 0;
+  font-size: 10px;
+  line-height: 1.6;
+  letter-spacing: 0.1em;
   color: var(--fg-dimmer);
-  opacity: 0.8;
-  white-space: nowrap;
   transition: transform 0.4s ease-out;
 }
 
-.mh-detail-left {
-  left: clamp(48px, 6vw, 140px);
-}
-
-.mh-detail-right {
-  right: clamp(48px, 6vw, 140px);
+.mh-year {
+  border-left: 1px solid var(--line-strong);
+  padding-left: 14px;
 }
 
 .mh-video-toggle {
@@ -212,4 +225,23 @@
 .mh-video-toggle:focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 5px;
+}
+
+@media (max-width: 640px) {
+  .minimal-hero {
+    padding: 100px 6vw 64px;
+  }
+  .mh-content {
+    gap: 18px;
+  }
+  .mh-actions {
+    gap: 2px 16px;
+  }
+  .mh-cta {
+    font-size: 11px;
+    gap: 6px;
+  }
+  .mh-video-toggle {
+    font-size: 9px;
+  }
 }
