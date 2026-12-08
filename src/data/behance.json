@@ -1,0 +1,307 @@
+[
+  {
+    "id": "prateleira-infinita",
+    "title": "Prateleira Infinita — RD Saúde",
+    "description": "Identidade visual para Prateleira Infinita, da RD Saúde. Apresentação da marca, seu sistema gráfico e aplicações.",
+    "sourceUrl": "https://www.behance.net/gallery/247317797/Prateleira-Infinita-RD-Saude",
+    "year": 2026,
+    "kind": "BRANDING",
+    "tools": [
+      "PHOTOSHOP",
+      "ILLUSTRATOR"
+    ],
+    "images": [
+      {
+        "src": "/images/projects/prateleira-infinita/01.webp",
+        "alt": "Prateleira Infinita — RD Saúde — imagem 01",
+        "width": 1400,
+        "height": 788,
+        "sourceUrl": "https://mir-s3-cdn-cf.behance.net/project_modules/1400/cf5100247317797.69d7ece489f12.png"
+      },
+      {
+        "src": "/images/projects/prateleira-infinita/02.webp",
+        "alt": "Prateleira Infinita — RD Saúde — imagem 02",
+        "width": 1400,
+        "height": 788,
+        "sourceUrl": "https://mir-s3-cdn-cf.behance.net/project_modules/1400/ac3b70247317797.69d7ece5143a5.png"
+      },
+      {
+        "src": "/images/projects/prateleira-infinita/03.webp",
+        "alt": "Prateleira Infinita — RD Saúde — imagem 03",
+        "width": 1400,
+        "height": 788,
+        "sourceUrl": "https://mir-s3-cdn-cf.behance.net/project_modules/1400/ca3471247317797.69d7ece51498a.png"
+      },
+      {
+        "src": "/images/projects/prateleira-infinita/04.webp",
+        "alt": "Prateleira Infinita — RD Saúde — imagem 04",
+        "width": 1400,
+        "height": 788,
+        "sourceUrl": "https://mir-s3-cdn-cf.behance.net/project_modules/1400/f1ccbf247317797.69d7ece5157ec.png"
+      },
+      {
+        "src": "/images/projects/prateleira-infinita/05.webp",
+        "alt": "Prateleira Infinita — RD Saúde — imagem 05",
+        "width": 1400,
+        "height": 788,
+        "sourceUrl": "https://mir-s3-cdn-cf.behance.net/project_modules/1400/1fe1a4247317797.69d7ece5153ea.png"
+      },
+      {
+        "src": "/images/projects/prateleira-infinita/06.webp",
+        "alt": "Prateleira Infinita — RD Saúde — imagem 06",
+        "width": 1400,
+        "height": 788,
+        "sourceUrl": "https://mir-s3-cdn-cf.behance.net/project_modules/1400/d69e4e247317797.69d7ece514f2b.png"
+      },
+      {
+        "src": "/images/projects/prateleira-infinita/07.webp",
+        "alt": "Prateleira Infinita — RD Saúde — imagem 07",
+        "width": 1400,
+        "height": 788,
+        "sourceUrl": "https://mir-s3-cdn-cf.behance.net/project_modules/1400/569bc9247317797.69d7ece515ce8.png"
+      },
+      {
+        "src": "/images/projects/prateleira-infinita/08.webp",
+        "alt": "Prateleira Infinita — RD Saúde — imagem 08",
+        "width": 1600,
+        "height": 900,
+        "sourceUrl": "https://mir-s3-cdn-cf.behance.net/project_modules/max_3840_webp/c10907247317797.69d7ece5162d2.png"
+      }
+    ],
+    "videos": [
+      "https://www-ccv.adobe.io/v1/player/ccv/8x8e5snz5SD/embed?api_key=behance1&bgcolor=%23191919"
+    ]
+  },
+  {
+    "id": "pc-scifi",
+    "title": "PC Scifi",
+    "description": "Estudo de design de produto, modelagem e renderização de um computador com estética sci-fi.",
+    "sourceUrl": "https://www.behance.net/gallery/231515391/PC-Scifi",
+    "year": 2025,
+    "kind": "3D",
+    "tools": [
+      "BLENDER"
+    ],
+    "images": [
+      {
+        "src": "/images/projects/pc-scifi/01.webp",
+        "alt": "PC Scifi — imagem 01",
+        "width": 1600,
+        "height": 900,
+        "sourceUrl": "https://mir-s3-cdn-cf.behance.net/project_modules/max_3840_webp/2e33e9231515391.69d7f7a984943.png"
+      },
+      {
+        "src": "/images/projects/pc-scifi/02.webp",
+        "alt": "PC Scifi — imagem 02",
+        "width": 1400,
+        "height": 802,
+        "sourceUrl": "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/992309231515391.688a6918d4a12.png"
+      },
+      {
+        "src": "/images/projects/pc-scifi/03.webp",
+        "alt": "PC Scifi — imagem 03",
+        "width": 1400,
+        "height": 788,
+        "sourceUrl": "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/37b780231515391.688a6918d5244.png"
+      },
+      {
+        "src": "/images/projects/pc-scifi/04.webp",
+        "alt": "PC Scifi — imagem 04",
+        "width": 1400,
+        "height": 788,
+        "sourceUrl": "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/16050a231515391.688a6918d5b93.png"
+      }
+    ],
+    "videos": [
+      "https://www-ccv.adobe.io/v1/player/ccv/LAg5yVHDei4/embed?api_key=behance1&bgcolor=%23191919"
+    ]
+  },
+  {
+    "id": "lunoboy",
+    "title": "Lunoboy",
+    "description": "Projeto pessoal que explora a estética retrofuturista e a experiência de uso em jogos portáteis. O LunoBoy combina formas nostálgicas com acentos de cor marcantes.",
+    "sourceUrl": "https://www.behance.net/gallery/231514841/Lunoboy",
+    "year": 2025,
+    "kind": "3D",
+    "tools": [
+      "BLENDER"
+    ],
+    "images": [
+      {
+        "src": "/images/projects/lunoboy/01.webp",
+        "alt": "Lunoboy — imagem 01",
+        "width": 1400,
+        "height": 788,
+        "sourceUrl": "https://mir-s3-cdn-cf.behance.net/project_modules/1400/47ff0a231514841.69d7f803231dc.png"
+      },
+      {
+        "src": "/images/projects/lunoboy/02.webp",
+        "alt": "Lunoboy — imagem 02",
+        "width": 1080,
+        "height": 1305,
+        "sourceUrl": "https://mir-s3-cdn-cf.behance.net/project_modules/hd_webp/94b1e4231514841.688a66e529075.png"
+      },
+      {
+        "src": "/images/projects/lunoboy/03.webp",
+        "alt": "Lunoboy — imagem 03",
+        "width": 1400,
+        "height": 788,
+        "sourceUrl": "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/091483231514841.688a66e528b85.png"
+      }
+    ],
+    "videos": [
+      "https://www-ccv.adobe.io/v1/player/ccv/EAVUSm2-L9t/embed?api_key=behance1&bgcolor=%23191919",
+      "https://www-ccv.adobe.io/v1/player/ccv/6kxczPDrHVm/embed?api_key=behance1&bgcolor=%23191919"
+    ]
+  },
+  {
+    "id": "better-experience-3ds",
+    "title": "Better experience for 3DS",
+    "description": "Render de um 3DS personalizado, inspirado nos acessórios que ampliavam a experiência do Game Boy.",
+    "sourceUrl": "https://www.behance.net/gallery/231478009/Better-experience-for-3DS",
+    "year": 2025,
+    "kind": "3D",
+    "tools": [
+      "BLENDER"
+    ],
+    "images": [
+      {
+        "src": "/images/projects/better-experience-3ds/01.webp",
+        "alt": "Better experience for 3DS — imagem 01",
+        "width": 1080,
+        "height": 1350,
+        "sourceUrl": "https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/1f2e74231478009.6889f1e7d65d1.png"
+      },
+      {
+        "src": "/images/projects/better-experience-3ds/02.webp",
+        "alt": "Better experience for 3DS — imagem 02",
+        "width": 1080,
+        "height": 1350,
+        "sourceUrl": "https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/1539a2231478009.6889f1e84ffd7.png"
+      },
+      {
+        "src": "/images/projects/better-experience-3ds/03.webp",
+        "alt": "Better experience for 3DS — imagem 03",
+        "width": 1080,
+        "height": 1350,
+        "sourceUrl": "https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/60b0a7231478009.6889f1e8bf0e7.png"
+      },
+      {
+        "src": "/images/projects/better-experience-3ds/04.webp",
+        "alt": "Better experience for 3DS — imagem 04",
+        "width": 1400,
+        "height": 788,
+        "sourceUrl": "https://mir-s3-cdn-cf.behance.net/project_modules/1400/45a18e231478009.69d7f8f2d1320.png"
+      }
+    ],
+    "videos": [
+      "https://www-ccv.adobe.io/v1/player/ccv/5_5cSeXXDMq/embed?api_key=behance1&bgcolor=%23191919"
+    ]
+  },
+  {
+    "id": "chroma",
+    "title": "CHROMA",
+    "description": "Exploração de cor, abstração e composição gráfica.",
+    "sourceUrl": "https://www.behance.net/gallery/185238925/Design-CHROMA",
+    "year": 2023,
+    "kind": "DESIGN",
+    "tools": [],
+    "images": [
+      {
+        "src": "/images/projects/chroma/01.webp",
+        "alt": "CHROMA — imagem 01",
+        "width": 1400,
+        "height": 600,
+        "sourceUrl": "https://mir-s3-cdn-cf.behance.net/project_modules/max_632_webp/e7db84185238925.6560162af189d.png"
+      },
+      {
+        "src": "/images/projects/chroma/02.webp",
+        "alt": "CHROMA — imagem 02",
+        "width": 1080,
+        "height": 1080,
+        "sourceUrl": "https://mir-s3-cdn-cf.behance.net/project_modules/hd_webp/d542d9185238925.6560162af22ed.png"
+      }
+    ],
+    "videos": []
+  },
+  {
+    "id": "medusa-perseu",
+    "title": "Medusa X Perseu",
+    "description": "Composição gráfica a partir de Medusa e Perseu.",
+    "sourceUrl": "https://www.behance.net/gallery/185237697/Medusa-X-Perseu-Design",
+    "year": 2023,
+    "kind": "DESIGN",
+    "tools": [],
+    "images": [
+      {
+        "src": "/images/projects/medusa-perseu/01.webp",
+        "alt": "Medusa X Perseu — imagem 01",
+        "width": 1400,
+        "height": 600,
+        "sourceUrl": "https://mir-s3-cdn-cf.behance.net/project_modules/max_632_webp/b3c8fe185237697.65600dd453ea3.png"
+      },
+      {
+        "src": "/images/projects/medusa-perseu/02.webp",
+        "alt": "Medusa X Perseu — imagem 02",
+        "width": 1600,
+        "height": 800,
+        "sourceUrl": "https://mir-s3-cdn-cf.behance.net/project_modules/max_3840_webp/1866cc185237697.65600dd4034ac.png"
+      }
+    ],
+    "videos": []
+  },
+  {
+    "id": "aristoteles",
+    "title": "Aristóteles e seu pensamento empírico",
+    "description": "Estudo gráfico sobre Aristóteles e seu pensamento empírico.",
+    "sourceUrl": "https://www.behance.net/gallery/185196543/Aristoteles-e-seu-pensamento-empirico-Design",
+    "year": 2023,
+    "kind": "DESIGN",
+    "tools": [],
+    "images": [
+      {
+        "src": "/images/projects/aristoteles/01.webp",
+        "alt": "Aristóteles e seu pensamento empírico — imagem 01",
+        "width": 1400,
+        "height": 600,
+        "sourceUrl": "https://mir-s3-cdn-cf.behance.net/project_modules/max_632_webp/a2d733185196543.655f57f985644.png"
+      },
+      {
+        "src": "/images/projects/aristoteles/02.webp",
+        "alt": "Aristóteles e seu pensamento empírico — imagem 02",
+        "width": 1080,
+        "height": 1080,
+        "sourceUrl": "https://mir-s3-cdn-cf.behance.net/project_modules/hd_webp/ca275b185196543.655f57f984896.png"
+      }
+    ],
+    "videos": []
+  },
+  {
+    "id": "affliction",
+    "title": "Affliction",
+    "description": "Exploração gráfica de linguagem brutalista.",
+    "sourceUrl": "https://www.behance.net/gallery/185194855/Affliction-Design-Brutalista",
+    "year": 2023,
+    "kind": "DESIGN",
+    "tools": [
+      "ILLUSTRATOR"
+    ],
+    "images": [
+      {
+        "src": "/images/projects/affliction/01.webp",
+        "alt": "Affliction — imagem 01",
+        "width": 1400,
+        "height": 600,
+        "sourceUrl": "https://mir-s3-cdn-cf.behance.net/project_modules/max_632_webp/7dd6ee185194855.655f52d3a30dc.png"
+      },
+      {
+        "src": "/images/projects/affliction/02.webp",
+        "alt": "Affliction — imagem 02",
+        "width": 1080,
+        "height": 1080,
+        "sourceUrl": "https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/6483cc185194855.655f52d33f6fb.png"
+      }
+    ],
+    "videos": []
+  }
+]

@@ -75,12 +75,19 @@
 .workdb-row-main {
   width: 100%;
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto auto auto;
+  grid-template-columns: auto 96px minmax(0, 1fr) auto auto auto;
   align-items: center;
   gap: 20px;
   padding: 1.1em 4px;
   text-align: left;
   font-size: 12px;
+}
+
+.workdb-row-cover {
+  width: 96px;
+  height: 64px;
+  object-fit: cover;
+  border: 1px solid var(--line-strong);
 }
 
 .workdb-row-id {
@@ -148,6 +155,18 @@
   border: 1px solid var(--line-strong);
 }
 
+.workdb-preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.workdb-row-main:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+
 .workdb-details {
   display: flex;
   flex-direction: column;
@@ -182,11 +201,17 @@
     padding: 10vh 6vw 8vh;
   }
   .workdb-row-main {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: 64px minmax(0, 1fr) auto;
     grid-template-areas:
-      "title open"
-      "id cat";
+      "cover title open"
+      "cover id cat";
+    column-gap: 12px;
     row-gap: 4px;
+  }
+  .workdb-row-cover {
+    grid-area: cover;
+    width: 64px;
+    height: 64px;
   }
   .workdb-row-id {
     grid-area: id;
@@ -210,5 +235,12 @@
   }
   .workdb-preview {
     aspect-ratio: 16 / 9;
+  }
+  .workdb-row-expand {
+    display: none;
+  }
+  .workdb-title-row {
+    flex-wrap: wrap;
+    gap: 10px;
   }
 }

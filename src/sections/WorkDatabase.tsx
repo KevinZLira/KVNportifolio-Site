@@ -6,7 +6,6 @@ import { useSystem } from "../state/SystemContext";
 import { useTransition } from "../state/TransitionContext";
 import { sfx } from "../lib/sound";
 import { emitToast } from "../lib/toast";
-import MediaPreview from "../components/Media/MediaPreview";
 import "./WorkDatabase.css";
 
 export default function WorkDatabase() {
@@ -80,6 +79,8 @@ export default function WorkDatabase() {
                 setActiveId((cur) => (cur === project.id ? null : cur));
                 setCursorMode({ kind: "default" });
               }}
+              onFocus={() => setActiveId(project.id)}
+              onBlur={() => setActiveId(null)}
             >
               <button
                 type="button"
@@ -87,16 +88,17 @@ export default function WorkDatabase() {
                 onClick={() => openProject(project.slug, project.id)}
               >
                 <span className="workdb-row-id t-mono">PROJECT_{project.id}</span>
+                <img className="workdb-row-cover" {...project.cover} loading="lazy" decoding="async" />
                 <span className="workdb-row-title t-display">{project.title}</span>
                 <span className="workdb-row-cat t-mono">{project.category}</span>
-                <span className="workdb-row-year t-mono">{project.year}</span>
+                <span className="workdb-row-year t-mono">{project.yearLabel ?? project.year}</span>
                 <span className="workdb-row-open t-mono">OPEN →</span>
               </button>
 
               <div className="workdb-row-expand">
                 <div className="workdb-row-expand-inner">
                   <div className="workdb-preview">
-                    <MediaPreview accent={project.accent} id={project.id} interactive={false} />
+                    <img {...project.cover} loading="lazy" decoding="async" />
                   </div>
                   <div className="workdb-details t-mono">
                     <p className="workdb-details-desc">{project.subtitle}</p>
