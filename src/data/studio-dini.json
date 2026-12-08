@@ -12,10 +12,87 @@
   ],
   "images": [
     {
-      "src": "/images/projects/studio-dini/01.webp",
-      "alt": "Studio Dini — apresentação completa da identidade visual, com marca, cores, tipografia e aplicações",
+      "src": "/images/projects/studio-dini/prancha-01.webp",
+      "alt": "Studio Dini — Marca em fundo claro",
       "width": 1400,
-      "height": 11135,
+      "height": 832,
+      "sourceUrl": "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/275ba7245222887.69a8d248aa7d4.jpg"
+    },
+    {
+      "src": "/images/projects/studio-dini/prancha-02.webp",
+      "alt": "Studio Dini — Marca em fundo escuro",
+      "width": 1400,
+      "height": 831,
+      "sourceUrl": "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/275ba7245222887.69a8d248aa7d4.jpg"
+    },
+    {
+      "src": "/images/projects/studio-dini/prancha-03.webp",
+      "alt": "Studio Dini — Paleta amarela",
+      "width": 1400,
+      "height": 830,
+      "sourceUrl": "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/275ba7245222887.69a8d248aa7d4.jpg"
+    },
+    {
+      "src": "/images/projects/studio-dini/prancha-04.webp",
+      "alt": "Studio Dini — Versões monocromáticas",
+      "width": 1400,
+      "height": 843,
+      "sourceUrl": "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/275ba7245222887.69a8d248aa7d4.jpg"
+    },
+    {
+      "src": "/images/projects/studio-dini/prancha-05.webp",
+      "alt": "Studio Dini — Variações da marca",
+      "width": 1400,
+      "height": 999,
+      "sourceUrl": "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/275ba7245222887.69a8d248aa7d4.jpg"
+    },
+    {
+      "src": "/images/projects/studio-dini/prancha-06.webp",
+      "alt": "Studio Dini — Tipografia",
+      "width": 1400,
+      "height": 1050,
+      "sourceUrl": "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/275ba7245222887.69a8d248aa7d4.jpg"
+    },
+    {
+      "src": "/images/projects/studio-dini/prancha-07.webp",
+      "alt": "Studio Dini — Aplicações da identidade",
+      "width": 1400,
+      "height": 1699,
+      "sourceUrl": "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/275ba7245222887.69a8d248aa7d4.jpg"
+    },
+    {
+      "src": "/images/projects/studio-dini/prancha-08.webp",
+      "alt": "Studio Dini — Campanha — celebração",
+      "width": 1400,
+      "height": 933,
+      "sourceUrl": "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/275ba7245222887.69a8d248aa7d4.jpg"
+    },
+    {
+      "src": "/images/projects/studio-dini/prancha-09.webp",
+      "alt": "Studio Dini — Campanha — momentos",
+      "width": 1400,
+      "height": 933,
+      "sourceUrl": "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/275ba7245222887.69a8d248aa7d4.jpg"
+    },
+    {
+      "src": "/images/projects/studio-dini/prancha-10.webp",
+      "alt": "Studio Dini — Campanha — encontro",
+      "width": 1400,
+      "height": 933,
+      "sourceUrl": "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/275ba7245222887.69a8d248aa7d4.jpg"
+    },
+    {
+      "src": "/images/projects/studio-dini/prancha-11.webp",
+      "alt": "Studio Dini — Campanha — conexão",
+      "width": 1400,
+      "height": 933,
+      "sourceUrl": "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/275ba7245222887.69a8d248aa7d4.jpg"
+    },
+    {
+      "src": "/images/projects/studio-dini/prancha-12.webp",
+      "alt": "Studio Dini — Encerramento",
+      "width": 1400,
+      "height": 319,
       "sourceUrl": "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/275ba7245222887.69a8d248aa7d4.jpg"
     }
   ],

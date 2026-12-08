@@ -4,10 +4,10 @@
   min-height: 100vh;
   min-height: 100dvh;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: flex-start;
   overflow: hidden;
-  padding: 115px clamp(48px, 6vw, 140px) 77px;
+  padding: 100px clamp(32px, 6vw, 140px) clamp(32px, 6vh, 64px);
   background: var(--bg-000);
 }
 
@@ -45,8 +45,8 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 20px;
-  width: min(100%, 760px);
+  gap: 16px;
+  width: min(100%, 560px);
   text-align: left;
 }
 
@@ -81,7 +81,8 @@
 
 .mh-logo {
   display: flex;
-  width: 100%;
+  width: clamp(200px, 22vw, 320px);
+  max-width: 100%;
   will-change: transform, filter;
   /* transform/filter here are the JS proximity + mini-parallax effect
      below; the transition is what makes the drift ease rather than snap
@@ -92,7 +93,7 @@
 }
 
 .mh-logo img {
-  width: min(100%, clamp(320px, 50vw, 760px));
+  width: 100%;
   height: auto;
   display: block;
 }
@@ -229,10 +230,10 @@
 
 @media (max-width: 640px) {
   .minimal-hero {
-    padding: 100px 6vw 64px;
+    padding: 100px 6vw 40px;
   }
   .mh-content {
-    gap: 18px;
+    gap: 14px;
   }
   .mh-actions {
     gap: 2px 16px;

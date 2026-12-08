@@ -1,9 +1,10 @@
 import { useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { getAdjacentProjects, getProjectBySlug } from "../data/projects";
+import { getAdjacentProjects, getProjectBySlug, projects } from "../data/projects";
 import { useSystem } from "../state/SystemContext";
 import { useTransition } from "../state/TransitionContext";
 import { sfx } from "../lib/sound";
+import ProjectGallery from "../components/ProjectGallery/ProjectGallery";
 import "./ProjectPage.css";
 
 export default function ProjectPage() {
@@ -52,8 +53,7 @@ export default function ProjectPage() {
 
   return (
     <article className={`project-page${project.imageBackground === "white" ? " project-page--white-boards" : ""}`}>
-      <div className="project-path t-mono">/SYSTEM/WORK/PROJECT_{project.id}</div>
-
+      <div className="project-topbar">
       <button
         type="button"
         className="project-back-top t-mono"
@@ -62,9 +62,17 @@ export default function ProjectPage() {
       >
         ← BACK TO DATABASE
       </button>
+      <select className="project-picker t-mono" aria-label="Escolher projeto" value={project.slug}
+        onChange={(event) => {
+          const target = getProjectBySlug(event.target.value);
+          if (target) goToProject(target.slug, target.id);
+        }}>
+        {projects.map((item) => <option key={item.id} value={item.slug}>{item.id} / {item.title}</option>)}
+      </select>
+      </div>
 
       <header className="project-head">
-        <span className="project-tag t-mono">PROJECT FILE</span>
+        <span className="project-tag t-mono">/SYSTEM/WORK/PROJECT_{project.id}</span>
         <h1 className="project-title t-display">{project.title}</h1>
         <div className="project-meta t-mono">
           <span>{project.category}</span>
@@ -73,10 +81,10 @@ export default function ProjectPage() {
         <p className="project-subtitle t-mono">{project.subtitle}</p>
       </header>
 
-      <div className="project-media" style={{ aspectRatio: `${project.cover.width} / ${project.cover.height}` }}>
-        <img src={project.cover.src} alt={project.cover.alt} width={project.cover.width} height={project.cover.height} fetchPriority="high" />
-      </div>
+      <ProjectGallery key={project.id} project={project} />
 
+      <details className="project-details">
+        <summary className="t-mono">SOBRE O PROJETO, FERRAMENTAS E CRÉDITOS <span>+</span></summary>
       <div className="project-body">
         <section className="project-section">
           <h2 className="t-mono project-section-title">DESCRIPTION</h2>
@@ -117,59 +125,7 @@ export default function ProjectPage() {
         </section>
       </div>
 
-      {project.sections.length > 1 && (
-        <nav className="project-index t-mono" aria-label="Trabalhos da coleção">
-          <span className="project-section-title">NESTA COLEÇÃO</span>
-          {project.sections.map((section) => (
-            <a key={section.id} href={`#${section.id}`}>{section.title} <span>↘</span></a>
-          ))}
-        </nav>
-      )}
-
-      <div className="project-gallery">
-        {project.sections.map((section, sectionIndex) => (
-          <section key={section.id} id={section.id} className="project-gallery-section" aria-labelledby={`${section.id}-title`}>
-            <header className="project-gallery-header">
-              <span className="project-tag t-mono">
-                {String(sectionIndex + 1).padStart(2, "0")} / {section.kind} / {section.year}
-              </span>
-              <h2 id={`${section.id}-title`} className="t-display">{section.title}</h2>
-              <p className="project-desc t-mono">{section.description}</p>
-            </header>
-            <div className="project-gallery-images">
-              {section.images.map((image, index) => (
-                <figure key={image.src} className="project-figure">
-                  <a href={image.src} target="_blank" rel="noopener noreferrer" aria-label={`Ampliar: ${image.alt}`}>
-                    <img src={image.src} alt={image.alt} width={image.width} height={image.height} style={{ maxWidth: image.width }} loading="lazy" decoding="async" />
-                  </a>
-                  <figcaption className="t-mono">
-                    {section.title} / {String(index + 1).padStart(2, "0")}
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-            {section.videos.map((src, index) => (
-              <figure key={src} className="project-figure">
-                <div className="project-video">
-                  <iframe
-                    src={src}
-                    title={`${section.title} — vídeo ${index + 1}`}
-                    loading="lazy"
-                    allow="autoplay; fullscreen; picture-in-picture"
-                    allowFullScreen
-                  />
-                </div>
-                <figcaption className="t-mono">{section.title} / VÍDEO {String(index + 1).padStart(2, "0")}</figcaption>
-              </figure>
-            ))}
-            {section.sourceUrl && (
-              <a className="project-source t-mono" href={section.sourceUrl} target="_blank" rel="noopener noreferrer">
-                {section.sourceLabel ?? "PROJETO ORIGINAL NO BEHANCE ↗"}
-              </a>
-            )}
-          </section>
-        ))}
-      </div>
+      </details>
 
       <nav className="project-nav t-mono">
         <button

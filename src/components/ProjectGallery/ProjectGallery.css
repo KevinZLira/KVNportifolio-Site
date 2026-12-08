@@ -1,0 +1,43 @@
+.project-carousel { min-width: 0; }
+.gallery-sections { display: flex; gap: 8px; overflow-x: auto; padding: 0 0 12px; }
+.gallery-sections button { flex-shrink: 0; padding: 10px 14px; border: 1px solid var(--line-strong); font-size: 11px; color: var(--fg-dim); }
+.gallery-sections button[aria-pressed="true"] { border-color: var(--primary); color: var(--primary); background: rgba(128, 244, 37, 0.06); }
+.gallery-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 48px; border-top: 1px solid var(--line-strong); font-size: 11px; color: var(--fg-dim); }
+.gallery-section-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gallery-controls { display: flex; align-items: center; flex-shrink: 0; gap: 4px; }
+.gallery-controls button { min-width: 44px; min-height: 44px; padding: 8px; color: var(--fg); }
+.gallery-controls button:hover, .gallery-controls button[aria-pressed="true"] { color: var(--primary); }
+.gallery-counter { min-width: 64px; text-align: center; font-variant-numeric: tabular-nums; }
+.gallery-play { border-left: 1px solid var(--line-strong); margin-left: 6px; }
+.gallery-stage { height: clamp(260px, 48dvh, 620px); background: #111; border: 1px solid var(--line-strong); }
+.gallery-stage--white { background: #fff; }
+.gallery-image-button { position: relative; display: block; width: 100%; height: 100%; padding: 0; touch-action: pan-y; }
+.gallery-stage--white .gallery-image-button { padding: 16px; }
+.gallery-image-button img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.gallery-load-message { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 10px 14px; background: #111; color: #eee; font-size: 11px; }
+.gallery-stage iframe { display: block; width: 100%; height: 100%; border: 0; }
+.gallery-expand { position: absolute; right: 12px; bottom: 12px; padding: 8px 10px; font-size: 10px; color: #f5f5f0; background: rgba(10, 10, 10, 0.85); border: 1px solid #555; }
+.gallery-caption { display: flex; justify-content: space-between; gap: 20px; padding: 12px 0; font-size: 10px; line-height: 1.5; color: var(--fg-dim); }
+.gallery-hint { color: var(--fg-dimmer); flex-shrink: 0; }
+.gallery-thumbnails { position: relative; display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 10px; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+.gallery-thumbnails button { position: relative; width: 88px; height: 58px; flex-shrink: 0; padding: 0; border: 1px solid var(--line-strong); background: #111; }
+.gallery-thumbnails button[aria-pressed="true"] { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
+.gallery-thumbnails img { width: 100%; height: 100%; object-fit: cover; }
+.gallery-thumbnails button > .t-mono { position: absolute; left: 0; bottom: 0; padding: 2px 5px; background: rgba(0, 0, 0, 0.85); color: #fff; font-size: 9px; }
+.gallery-video-thumb { display: grid; place-items: center; height: 100%; color: var(--primary); }
+.project-carousel button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+.gallery-dialog { width: min(96vw, 1600px); max-width: 96vw; max-height: 94dvh; padding: 12px; border: 1px solid var(--line-strong); background: #111; color: var(--fg); }
+.gallery-dialog::backdrop { background: rgba(0, 0, 0, 0.92); }
+.gallery-dialog-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; position: sticky; top: -12px; z-index: 1; background: #111; font-size: 11px; }
+.gallery-dialog > img { display: block; width: auto; max-width: 100%; height: auto; margin: 0 auto; }
+.gallery-dialog-white { background: #fff; padding: 16px; box-sizing: border-box; }
+@media (max-width: 640px) {
+  .gallery-stage { height: clamp(240px, 43dvh, 420px); }
+  .gallery-toolbar { flex-wrap: wrap; gap: 0; padding-top: 10px; }
+  .gallery-section-name { flex: 1 1 100%; }
+  .gallery-controls { margin-left: auto; }
+  .gallery-caption { gap: 8px; }
+  .gallery-hint { display: none; }
+  .gallery-thumbnails button { width: 72px; height: 50px; }
+  .gallery-sections button { font-size: 10px; padding: 10px; }
+}

@@ -10,13 +10,15 @@ export function useIdle(ms = 25000) {
     let timer: number;
 
     const reset = () => {
-      if (idle) setIdle(false);
+      setIdle(false);
       window.clearTimeout(timer);
       timer = window.setTimeout(() => setIdle(true), ms);
     };
 
     const events: (keyof WindowEventMap)[] = [
       "mousemove",
+      "pointerdown",
+      "click",
       "keydown",
       "touchstart",
       "wheel",
