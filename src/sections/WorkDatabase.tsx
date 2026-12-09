@@ -40,7 +40,7 @@ export default function WorkDatabase() {
             TOTAL PROJECTS: {String(projects.length).padStart(3, "0")}
           </span>
         </div>
-        <h2 className="workdb-heading t-display">ARCHIVE</h2>
+        <h2 className="workdb-heading t-display">PROJETOS</h2>
       </div>
 
       <div className="workdb-filters t-mono" role="tablist" aria-label="Filter projects">

@@ -147,7 +147,7 @@ export default function MinimalHero() {
         <div className="mh-actions">
           <a href="#work" className="mh-cta t-mono">
             <span className="mh-cta-bracket">[</span>
-            <span className="mh-cta-label">ENTER ARCHIVE</span>
+            <span className="mh-cta-label">VER PROJETOS</span>
             <span className="mh-cta-arrow" aria-hidden="true">
               →
             </span>
