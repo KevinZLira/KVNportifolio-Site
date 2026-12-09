@@ -98,8 +98,8 @@ export const projects: Project[] = [
   },
   {
     id: "003",
-    slug: "brutalismo",
-    title: "BRUTALISMO",
+    slug: "artes-avulsas",
+    title: "ARTES AVULSAS",
     subtitle: "",
     category: "DESIGN",
     year: 2023,
@@ -191,7 +191,8 @@ export const projects: Project[] = [
 export const categories: (ProjectCategory | "ALL")[] = ["ALL", "3D", "DESIGN", "BRANDING"];
 
 export function getProjectBySlug(slug: string) {
-  const targetSlug = slug === "artes-3d-brutalismo" ? "estudos-3d" : slug;
+  const targetSlug = slug === "artes-3d-brutalismo" ? "estudos-3d"
+    : slug === "brutalismo" ? "artes-avulsas" : slug;
   return projects.find((p) => p.slug === targetSlug);
 }
 
