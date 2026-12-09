@@ -36,9 +36,15 @@
 }
 
 .sysbar-logo {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
   font-size: 13px;
   letter-spacing: 0.02em;
 }
+
+.sysbar-logo:hover { color: var(--primary); }
+.sysbar-logo:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
 
 .sysbar-dot {
   color: var(--primary);

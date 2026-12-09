@@ -2,7 +2,7 @@ import { useSectionLabel } from "../hooks/useSectionLabel";
 import { sfx } from "../lib/sound";
 import "./About.css";
 
-const ROLES = ["GRAPHIC DESIGNER", "VIDEO MAKER", "MOTION DESIGNER"];
+const ROLES = ["DESIGNER GRÁFICO", "EDITOR DE VÍDEOS", "MOTION DESIGNER", "3D"];
 
 const SOFTWARE = [
   { code: "SW_01", name: "PHOTOSHOP", level: 96 },
@@ -15,12 +15,12 @@ const SOFTWARE = [
 
 const INTERESTS = [
   "DESIGN",
-  "MOTION",
-  "VIDEO",
-  "TECHNOLOGY",
-  "AUTOMOTIVE",
-  "GAMES",
-  "DIGITAL CULTURE",
+  "ANIMAÇÃO",
+  "VÍDEO",
+  "TECNOLOGIA",
+  "AUTOMÓVEIS",
+  "JOGOS",
+  "CULTURA DIGITAL",
 ];
 
 function SoftwareModule({ code, name, level }: { code: string; name: string; level: number }) {
@@ -38,29 +38,29 @@ function SoftwareModule({ code, name, level }: { code: string; name: string; lev
           <span key={i} className={i < filled ? "is-filled" : ""} />
         ))}
       </div>
-      <div className="sw-status">STATUS: OPERATIONAL</div>
+      <div className="sw-status">STATUS: OPERACIONAL</div>
     </div>
   );
 }
 
 export default function About() {
-  const sectionRef = useSectionLabel<HTMLElement>("USER_PROFILE");
+  const sectionRef = useSectionLabel<HTMLElement>("PERFIL");
 
   return (
     <section ref={sectionRef} id="about" className="about">
       <div className="about-header">
-        <span className="about-comment t-mono">// USER_PROFILE</span>
+        <span className="about-comment t-mono">// PERFIL</span>
         <h2 className="about-heading t-display">KEVIN LIRA</h2>
       </div>
 
       <div className="about-grid">
         <div className="about-col about-col--info t-mono">
           <div className="about-field">
-            <span className="about-field-key">NAME</span>
+            <span className="about-field-key">NOME</span>
             <span className="about-field-value">KEVIN LIRA</span>
           </div>
           <div className="about-field">
-            <span className="about-field-key">ROLE</span>
+            <span className="about-field-key">ATUAÇÃO</span>
             <span className="about-field-value about-roles">
               {ROLES.map((r) => (
                 <span key={r} className="about-role">
@@ -70,14 +70,14 @@ export default function About() {
             </span>
           </div>
           <div className="about-field">
-            <span className="about-field-key">LOCATION</span>
+            <span className="about-field-key">LOCALIZAÇÃO</span>
             <span className="about-field-value">
-              SAO PAULO / BRAZIL
+              SÃO PAULO / BRASIL
               <span className="about-coords"> [-23.5505, -46.6333]</span>
             </span>
           </div>
           <div className="about-field">
-            <span className="about-field-key">INTERESTS</span>
+            <span className="about-field-key">INTERESSES</span>
             <span className="about-field-value about-interests">
               {INTERESTS.map((tag, i) => (
                 <span key={tag} className="about-tag">
@@ -87,10 +87,14 @@ export default function About() {
               ))}
             </span>
           </div>
+          <div className="about-field">
+            <span className="about-field-key">IDIOMAS</span>
+            <span className="about-field-value">INGLÊS AVANÇADO</span>
+          </div>
         </div>
 
         <div className="about-col about-col--software">
-          <span className="about-software-label t-mono">SOFTWARE</span>
+          <span className="about-software-label t-mono">FERRAMENTAS</span>
           <div className="sw-grid">
             {SOFTWARE.map((sw) => (
               <SoftwareModule key={sw.code} {...sw} />

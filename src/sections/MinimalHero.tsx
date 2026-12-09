@@ -128,7 +128,7 @@ export default function MinimalHero() {
         </div>
 
         <div className="mh-intro">
-          <p className="mh-message t-display">INDEPENDENT CREATIVE OPERATOR</p>
+          <p className="mh-message t-display">Criador independente</p>
 
           <p className="mh-specialties t-mono">
             {SPECIALTIES.map((s, i) => (

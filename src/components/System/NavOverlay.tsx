@@ -15,10 +15,10 @@ interface NavItem {
 
 const ITEMS: NavItem[] = [
   { index: "00", label: "SYSTEM", target: "hero" },
-  { index: "01", label: "WORK", target: "work" },
+  { index: "01", label: "PROJETOS", target: "work" },
   { index: "02", label: "BRANDING", target: "work", filter: "BRANDING" },
   { index: "03", label: "DESIGN", target: "work", filter: "DESIGN" },
-  { index: "04", label: "ABOUT", target: "about" },
+  { index: "04", label: "PERFIL", target: "about" },
   { index: "05", label: "CONTACT", target: "contact" },
   { index: "06", label: "PLUGINS", route: "/plugins" },
 ];

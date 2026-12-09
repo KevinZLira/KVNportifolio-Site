@@ -6,13 +6,17 @@ import "./SystemBar.css";
 
 export default function SystemBar({ onMenu }: { onMenu: () => void }) {
   const time = useClock();
-  const { sfxOn, toggleSfx, sectionLabel } = useSystem();
+  const { sfxOn, toggleSfx, sectionLabel, enterSystem } = useSystem();
 
   return (
     <header className="sysbar t-mono">
       <div className="sysbar-row">
         <div className="sysbar-cluster">
-          <span className="sysbar-logo t-display">KVN_SYS</span>
+          <Link to="/" className="sysbar-logo t-display" aria-label="Página inicial"
+            onMouseEnter={() => sfx.hover()}
+            onClick={() => { enterSystem(); sfx.click(); }}>
+            KVN_SYS
+          </Link>
           <span className="sysbar-dot" aria-hidden="true">
             ●
           </span>

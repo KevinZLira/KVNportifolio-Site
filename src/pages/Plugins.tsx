@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { pluginBonus, plugins } from "../data/plugins";
 import PluginPromotion from "../sections/plugins/PluginPromotion";
 import { useSystem } from "../state/SystemContext";
@@ -13,8 +13,7 @@ import "./Plugins.css";
 // tracking per-product instead of mixed on one combined page. This page
 // only has to get someone to click through.
 export default function Plugins() {
-  const navigate = useNavigate();
-  const { setSectionLabel } = useSystem();
+  const { setSectionLabel, enterSystem } = useSystem();
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
@@ -25,17 +24,17 @@ export default function Plugins() {
     <article className="plugins-page">
       <div className="plugins-top t-mono">
         <span className="plugins-path">/SISTEMA/PLUGINS</span>
-        <button
-          type="button"
+        <Link
+          to="/"
           className="plugins-back"
           onClick={() => {
+            enterSystem();
             sfx.click();
-            navigate("/");
           }}
           onMouseEnter={() => sfx.hover()}
         >
-          ← VOLTAR AO SISTEMA
-        </button>
+          ← PÁGINA INICIAL
+        </Link>
       </div>
 
       <header className="showroom-head">
