@@ -1,0 +1,125 @@
+{
+  "description": "Redesign da identidade visual da Open Academy, plataforma de cursos gratuitos e abertos em tecnologia e inovação. O sistema usa o avião de papel e o origami como metáfora do aprendizado pela prática, combinando tipografia, cores e linhas de construção em aplicações digitais.",
+  "sourceUrl": "https://www.figma.com/design/1dkzuLQUlwmHGPZRs4hE42/Redesign-Open-Academy?node-id=222-2008",
+  "sections": [
+    {
+      "id": "open-academy-identidade",
+      "title": "Identidade visual",
+      "description": "Conceito, assinaturas, tipografia, paleta cromática e linguagem gráfica da Open Academy.",
+      "year": 2026,
+      "kind": "BRANDING",
+      "tools": [
+        "FIGMA"
+      ],
+      "images": [
+        {
+          "src": "/images/projects/open-academy/01-abertura.webp",
+          "alt": "Open Academy — apresentação da identidade com avião de papel",
+          "width": 1800,
+          "height": 1125,
+          "sourceDocument": "Open Academy - Brand Book.pdf",
+          "sourcePage": 1
+        },
+        {
+          "src": "/images/projects/open-academy/02-conceito.webp",
+          "alt": "Open Academy — conceito começar, dobrar e desdobrar",
+          "width": 1800,
+          "height": 1125,
+          "sourceDocument": "Open Academy - Brand Book.pdf",
+          "sourcePage": 2
+        },
+        {
+          "src": "/images/projects/open-academy/03-assinaturas.webp",
+          "alt": "Open Academy — assinaturas da marca e avatar",
+          "width": 1800,
+          "height": 1125,
+          "sourceDocument": "Open Academy - Brand Book.pdf",
+          "sourcePage": 3
+        },
+        {
+          "src": "/images/projects/open-academy/04-tipografia.webp",
+          "alt": "Open Academy — tipografia Archivo e Geist Pixel Grid",
+          "width": 1800,
+          "height": 1125,
+          "sourceDocument": "Open Academy - Brand Book.pdf",
+          "sourcePage": 4
+        },
+        {
+          "src": "/images/projects/open-academy/05-paleta.webp",
+          "alt": "Open Academy — paleta cromática com grafite, branco e magenta",
+          "width": 1800,
+          "height": 1125,
+          "sourceDocument": "Open Academy - Brand Book.pdf",
+          "sourcePage": 5
+        },
+        {
+          "src": "/images/projects/open-academy/06-linguagem-grafica.webp",
+          "alt": "Open Academy — origami, linhas de construção e linguagem gráfica",
+          "width": 1800,
+          "height": 1125,
+          "sourceDocument": "Open Academy - Brand Book.pdf",
+          "sourcePage": 6
+        }
+      ],
+      "videos": []
+    },
+    {
+      "id": "open-academy-aplicacoes",
+      "title": "Trilhas e aplicações",
+      "description": "O sistema visual aplicado às capas das trilhas, à plataforma e às redes sociais.",
+      "year": 2026,
+      "kind": "BRANDING",
+      "tools": [
+        "FIGMA"
+      ],
+      "images": [
+        {
+          "src": "/images/projects/open-academy/07-trilhas.webp",
+          "alt": "Open Academy — capas para as trilhas de cursos",
+          "width": 1800,
+          "height": 1125,
+          "sourceDocument": "Open Academy - Brand Book.pdf",
+          "sourcePage": 7
+        },
+        {
+          "src": "/images/projects/open-academy/08-aplicacoes.webp",
+          "alt": "Open Academy — aplicações no site e nas redes sociais",
+          "width": 1800,
+          "height": 1125,
+          "sourceDocument": "Open Academy - Brand Book.pdf",
+          "sourcePage": 8
+        },
+        {
+          "src": "/images/projects/open-academy/09-manifesto.webp",
+          "alt": "Open Academy — aplicação gráfica Crie aquilo que você gostaria que existisse",
+          "width": 1800,
+          "height": 1125,
+          "sourceDocument": "Open Academy - Brand Book.pdf",
+          "sourcePage": 9
+        }
+      ],
+      "videos": []
+    },
+    {
+      "id": "open-academy-processo",
+      "title": "Processo criativo",
+      "description": "Painel de estudos de símbolo, tipografia, cor e composição apresentados no brand book.",
+      "year": 2026,
+      "kind": "BRANDING",
+      "tools": [
+        "FIGMA"
+      ],
+      "images": [
+        {
+          "src": "/images/projects/open-academy/10-processo.webp",
+          "alt": "Open Academy — estudos de símbolo, tipografia, cor e composição",
+          "width": 1800,
+          "height": 1125,
+          "sourceDocument": "Open Academy - Brand Book.pdf",
+          "sourcePage": 10
+        }
+      ],
+      "videos": []
+    }
+  ]
+}

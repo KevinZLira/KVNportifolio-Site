@@ -1,6 +1,7 @@
 import behance from "./behance.json";
 import studioDini from "./studio-dini.json";
 import brandingDocuments from "./branding-documents.json";
+import openAcademy from "./open-academy.json";
 
 export type ProjectCategory =
   | "3D"
@@ -185,6 +186,26 @@ export const projects: Project[] = [
       height: 450,
     },
     sections: [brandingDocuments.caravela.panorama, brandingDocuments.caravela.mockups],
+  },
+  {
+    id: "008",
+    slug: "open-academy",
+    title: "OPEN ACADEMY",
+    subtitle: "Redesign de identidade visual para educação aberta",
+    category: "BRANDING",
+    year: 2026,
+    tools: ["FIGMA"],
+    description: openAcademy.description,
+    accent: "#fa0455",
+    cover: {
+      src: "/images/projects/open-academy/cover.webp",
+      alt: "Open Academy — identidade visual com avião de papel e origami",
+      width: 800,
+      height: 500,
+    },
+    sourceUrl: openAcademy.sourceUrl,
+    sourceLabel: "VER PROJETO NO FIGMA ↗",
+    sections: openAcademy.sections,
   },
 ];
 
