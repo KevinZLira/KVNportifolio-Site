@@ -783,17 +783,12 @@ body.kvn-storefront-active {
   align-items: stretch;
 }
 .wz .plan {
-  --tone: var(--primary);
-  background: #222421;
-  border: 1px solid #557339;
+  --tone: #fff;
+  background: #222324;
+  border: 1px solid #737577;
   display: flex;
   flex-direction: column;
   padding: clamp(24px, 3vw, 46px);
-}
-.wz .bundle {
-  --tone: #42e2d4;
-  background: #172a29;
-  border-color: #389990;
 }
 .wz .plan .label {
   background: var(--tone);
@@ -820,7 +815,7 @@ body.kvn-storefront-active {
   margin: 6px 0 12px;
 }
 .wz .bundle .promo span {
-  color: #c0d9d6;
+  color: #d2e6bf;
 }
 .wz .plan b {
   color: var(--tone);
@@ -851,7 +846,7 @@ body.kvn-storefront-active {
   min-height: 58px;
 }
 .wz .plan .buy:hover {
-  filter: brightness(1.14);
+  filter: brightness(0.9);
 }
 .wz .order-note {
   display: block;
@@ -896,11 +891,12 @@ body.kvn-storefront-active {
   padding: clamp(18px, 2vw, 32px);
 }
 .wz .trio {
-  --tone: #e4e8e0;
-  border-color: #616860;
+  --tone: #69afff;
+  background: #152338;
+  border-color: #437cbf;
 }
 .wz .trio .promo span {
-  color: #ced6ce;
+  color: #c5dcfa;
 }
 .wz .plans h2 {
   font-size: clamp(26px, 2.25vw, 34px);
@@ -912,8 +908,9 @@ body.kvn-storefront-active {
   font-size: 14px;
 }
 .wz .bundle {
+  --tone: var(--primary);
   border: 2px solid var(--tone);
-  background: #143431;
+  background: #1c2e14;
 }
 .wz .bundle li:last-child {
   color: var(--tone);
