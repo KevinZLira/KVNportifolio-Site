@@ -8,6 +8,30 @@ import {
 } from "../lib/wizzzardCommerce";
 import "./Wizzzard.css";
 
+const examples = [
+  {
+    task: "Aplicar desfoque",
+    before:
+      "Abra o painel Efeitos, procure o Desfoque gaussiano e arraste o resultado até o clipe.",
+    after:
+      "Selecione o clipe, use seu atalho, digite “desfoque” e confirme com Enter.",
+  },
+  {
+    task: "Repetir um efeito",
+    before:
+      "Volte ao painel e procure de novo o efeito que acabou de usar em outro take.",
+    after:
+      "Selecione o próximo take e aplique o efeito direto da lista de recentes.",
+  },
+  {
+    task: "Usar uma transição",
+    before:
+      "Abra a pasta de transições e procure a que você usa em todos os vídeos.",
+    after:
+      "Salve a transição nos favoritos uma vez. No próximo corte, escolha direto da sua lista.",
+  },
+];
+
 function Buy({
   href,
   placement,
@@ -35,6 +59,7 @@ function Buy({
 
 export default function Wizzzard() {
   const { search } = useLocation();
+  const [example, setExample] = useState(examples[0]);
   const heroRef = useRef<HTMLElement>(null);
   const [stickyVisible, setStickyVisible] = useState(false);
   const [system, setSystem] = useState<"windows" | "mac">("windows");
@@ -91,7 +116,7 @@ export default function Wizzzard() {
             <a href="#duvidas">Dúvidas</a>
           </nav>
           <a className="wiz-header-buy" href="#oferta">
-            Ver preço
+            Ver oferta
           </a>
         </div>
       </header>
@@ -104,15 +129,15 @@ export default function Wizzzard() {
           aria-labelledby="wiz-hero-heading"
         >
           <div className="wiz-hero-copy">
-            <p className="wiz-eyebrow">WIZZZARD · PREMIERE PRO</p>
+            <p className="wiz-eyebrow">WIZZZARD PARA PREMIERE PRO</p>
             <h1 id="wiz-hero-heading">
-              Aplique efeitos
+              Seu efeito favorito
               <br />
-              <em>pelo teclado.</em>
+              <em>a um atalho de distância.</em>
             </h1>
             <p className="wiz-lead">
-              Selecione um clipe, abra o WIZZZARD com um atalho e digite o nome
-              do efeito ou da transição. Aplique sem sair da timeline.
+              Busque e aplique efeitos e transições pelo teclado, direto na
+              timeline do Premiere Pro.
             </p>
             <div className="wiz-hero-purchase">
               <Buy href={purchaseHref} placement="hero" />
@@ -121,35 +146,47 @@ export default function Wizzzard() {
               </strong>
             </div>
             <p className="wiz-purchase-caption">
-              Acesso vitalício · Windows e macOS
-              {!checkoutAvailable && " · Compra por e-mail"}
+              Pagamento único · Acesso vitalício
+              {!checkoutAvailable && " · Pedido por e-mail"}
             </p>
           </div>
-          <div className="wiz-hero-media">
-            <DemoPlayer
-              videoId={wizzzard.videoId}
-              title="Como aplicar efeitos no Premiere Pro com o WIZZZARD"
-              placement="hero"
+          <div className="wiz-stage">
+            <img
+              src={`https://i.ytimg.com/vi/${wizzzard.videoId}/maxresdefault.jpg`}
+              width="1280"
+              height="720"
+              alt="Busca do plugin aberta sobre um projeto no Premiere Pro"
+              fetchPriority="high"
             />
           </div>
         </section>
         <section id="fluxo" className="wiz-section wiz-comparison">
           <div className="wiz-shell">
-            <h2>Um desfoque no próximo corte.</h2>
-            <div className="wiz-compare-grid">
+            <h2>O que muda no seu próximo corte?</h2>
+            <div
+              className="wiz-examples"
+              role="group"
+              aria-label="Escolha uma tarefa"
+            >
+              {examples.map((item) => (
+                <button
+                  key={item.task}
+                  type="button"
+                  aria-pressed={example === item}
+                  onClick={() => setExample(item)}
+                >
+                  {item.task}
+                </button>
+              ))}
+            </div>
+            <div className="wiz-compare-grid" aria-live="polite">
               <div>
                 <h3>Pelo painel Efeitos</h3>
-                <p>
-                  Abra o painel, procure o desfoque e arraste o efeito até o
-                  clipe certo.
-                </p>
+                <p>{example.before}</p>
               </div>
               <div>
                 <h3>Com o WIZZZARD</h3>
-                <p>
-                  Com o clipe selecionado, use seu atalho e aplique o desfoque
-                  pela busca.
-                </p>
+                <p>{example.after}</p>
               </div>
             </div>
             <Buy href={purchaseHref} placement="workflow" secondary />
@@ -184,23 +221,18 @@ export default function Wizzzard() {
         </section>
         <section id="demonstracao" className="wiz-section wiz-evidence">
           <div className="wiz-shell">
-            <div className="wiz-crop">
-              <img
-                src={`https://i.ytimg.com/vi/${wizzzard.videoId}/maxresdefault.jpg`}
-                alt="Resultados da busca flutuante sobre o projeto no Premiere"
-                loading="lazy"
-              />
+            <div className="wiz-keys" aria-label="Atalho padrão no Windows">
+              <kbd>Ctrl</kbd>
+              <kbd>Alt</kbd>
+              <kbd>K</kbd>
             </div>
             <div>
-              <h2>A busca sobre a timeline.</h2>
+              <h2>Do teclado direto pro clipe.</h2>
               <p>
-                Ative o fechamento automático e a janela desaparece assim que
-                você aplica o efeito. Na gravação, o plugin ainda aparece como
-                KVN Console.
+                No Windows, pressione Ctrl + Alt + K, digite o nome do efeito e
+                confirme com Enter. Com o fechamento automático ativo, a busca
+                sai da frente e você continua editando.
               </p>
-              <a className="wiz-text-link" href="#inicio">
-                Ver o vídeo no início
-              </a>
             </div>
           </div>
         </section>
@@ -302,18 +334,29 @@ export default function Wizzzard() {
         >
           <div className="wiz-shell wiz-offer-grid">
             <div>
-              <h2 id="wiz-offer-heading">WIZZZARD</h2>
-              <p>
-                Plugin para Adobe Premiere Pro com busca, favoritos, histórico e
-                atalhos configuráveis.
-              </p>
+              <p className="wiz-eyebrow">WIZZZARD PARA PREMIERE PRO</p>
+              <h2 id="wiz-offer-heading">
+                Pague uma vez.
+                <br />
+                Edite sem mensalidade.
+              </h2>
+              <ul className="wiz-included">
+                <li>Busca de efeitos e transições pelo teclado</li>
+                <li>Atalho personalizável, favoritos e histórico</li>
+                <li>Licença pessoal para seus computadores</li>
+                <li>Guia de instalação para Windows e macOS</li>
+              </ul>
             </div>
             <div className="wiz-offer-details">
+              <p>WIZZZARD · Licença pessoal</p>
               <strong>{wizzzard.priceLabel}</strong>
               <p>Pagamento único · Acesso vitalício</p>
               <Buy href={purchaseHref} placement="offer" />
               {!checkoutAvailable && (
-                <small>Solicite a compra por e-mail.</small>
+                <small>
+                  O botão abre seu aplicativo de e-mail com o pedido pronto.
+                  Você só precisa enviar.
+                </small>
               )}
             </div>
           </div>
@@ -391,7 +434,7 @@ export default function Wizzzard() {
         >
           <div className="wiz-shell">
             <h2 id="wiz-final-heading">
-              Aplique efeitos <em>pelo teclado.</em>
+              Seu próximo efeito <em>está a um atalho.</em>
             </h2>
             <div className="wiz-final-buy">
               <Buy href={purchaseHref} placement="final" />
