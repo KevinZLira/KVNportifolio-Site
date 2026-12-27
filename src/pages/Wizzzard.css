@@ -334,6 +334,9 @@ body.kvn-storefront-active {
 .wz #duvidas {
   padding-block: var(--space);
 }
+.wz .extras > p {
+  color: var(--primary);
+}
 .wz .extras .grid {
   margin-top: 36px;
   align-items: start;

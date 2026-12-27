@@ -401,8 +401,8 @@ export default function Wizzzard() {
           </div>
         </section>
         <section className="wrap extras" id="complementos">
-          <h2>Complete seu workflow.</h2>
-          <p>Conheça as outras ferramentas da KVN para o Premiere Pro.</p>
+          <h2>Complete seu workflow</h2>
+          <p>Conheça outros plugins pra facilitar muito sua edição.</p>
           <Extras />
         </section>
         <section
