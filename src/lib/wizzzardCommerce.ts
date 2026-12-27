@@ -57,7 +57,7 @@ export function getWizzzardPurchaseHref(search: string): string {
   const reference = attribution.size
     ? `\n\nReferência: ${attribution.toString()}`
     : "";
-  return `mailto:${wizzzard.supportEmail}?subject=${encodeURIComponent("Comprar WIZZZARD — R$ 39,90")}&body=${encodeURIComponent(`Olá! Quero adquirir o WIZZZARD por R$ 39,90.${reference}`)}`;
+  return `mailto:${wizzzard.orderEmail}?subject=${encodeURIComponent("Comprar WIZZZARD — R$ 39,90")}&body=${encodeURIComponent(`Olá! Quero adquirir o WIZZZARD por R$ 39,90.${reference}`)}`;
 }
 
 export function trackWizzzard(
@@ -121,7 +121,7 @@ export function getBundleHref(search: string, plan: (typeof bundles)[number]) {
     (reference ? "\n\nReferência: " + reference : "");
   return (
     "mailto:" +
-    wizzzard.supportEmail +
+    wizzzard.orderEmail +
     "?subject=" +
     encodeURIComponent(subject) +
     "&body=" +

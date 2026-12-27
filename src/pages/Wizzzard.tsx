@@ -375,7 +375,7 @@ export default function Wizzzard() {
                 className="buy"
                 href={
                   "mailto:" +
-                  wizzzard.supportEmail +
+                  wizzzard.orderEmail +
                   "?subject=" +
                   encodeURIComponent("Quero o KVN Vault gratuito") +
                   "&body=" +

@@ -7,7 +7,8 @@ export const wizzzard = {
   currency: "BRL",
   priceLabel: "R$ 39,90",
   checkoutUrl: import.meta.env.VITE_WIZZZARD_CHECKOUT_URL as string | undefined,
-  supportEmail: "contact@kvnlira.com",
+  supportEmail: "mrblurryface86@gmail.com",
+  orderEmail: "contact@kvnlira.com",
   videoId: "k9DzHMLTNkM",
   copyVideoId: "Z5c3KnCIRT4",
   shortcutImage: "/products/wizzzard/shortcut-hub.png",
@@ -52,7 +53,7 @@ export const wizzzardFaq = [
   {
     question: "Onde consigo suporte?",
     answer:
-      "Envie sua dúvida para contact@kvnlira.com com a versão do Premiere e o sistema que você usa.",
+      `Envie sua dúvida para ${wizzzard.supportEmail} com a versão do Premiere e o sistema que você usa.`,
   },
   {
     question: "Preciso do Copy & Pasta ou do Safe Area?",
