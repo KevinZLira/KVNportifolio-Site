@@ -1019,3 +1019,39 @@ body.kvn-storefront-active {
     padding-block: calc(clamp(18px, 2vw, 32px) + 16px);
   }
 }
+/* Keep the middle of the viewport still and reverse naturally on scroll-up. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .wz :is(
+      .pitch, .mainshot, .platform,
+      #fluxo h2, .tabs, .compare article, .end,
+      .story > div, .story > figure,
+      .reviews > .wrap, .review-window,
+      #instalacao h2, .steps li, .tech,
+      .vault-copy, .vault img,
+      .extras > h2, .extras > p, .extras article,
+      .plan, .order-note, #duvidas > div:first-child, details
+    ),
+    .wz.detail .wrap > .grid > div,
+    .wz.detail h2 {
+      --travel: clamp(14px, 3svh, 30px);
+      animation: kvn-scroll linear both;
+      animation-duration: auto;
+      animation-timeline: view(block);
+    }
+    .wz :is(.story > figure, .vault img, .mainshot, .extras article) {
+      --travel: clamp(22px, 4svh, 40px);
+    }
+    .wz :is(.platform, .tabs, details, .order-note, .tech) {
+      --travel: 10px;
+    }
+    .wz :is(:focus-visible, :has(:focus-visible)) {
+      animation-name: none;
+    }
+  }
+}
+@keyframes kvn-scroll {
+  0% { opacity: 0; translate: 0 var(--travel); animation-timing-function: ease-out; }
+  15%, 87% { opacity: 1; translate: none; animation-timing-function: ease-in; }
+  100% { opacity: 0; translate: 0 calc(-1 * var(--travel)); }
+}
