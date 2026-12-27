@@ -333,8 +333,7 @@ export default function Wizzzard() {
               <li>
                 <h3>Receba os arquivos</h3>
                 <p>
-                  Você recebe o plugin e o guia de instalação por e-mail e
-                  WhatsApp.
+                  Você recebe o plugin e o guia de instalação por e-mail.
                 </p>
               </li>
               <li>

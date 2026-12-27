@@ -28,7 +28,7 @@ export const wizzzardFaq = [
   {
     question: "Como recebo o WIZZZARD?",
     answer:
-      "Você recebe os arquivos e o guia de instalação por e-mail e WhatsApp.",
+      "Você recebe os arquivos e o guia de instalação por e-mail.",
   },
   {
     question: "Como faço a instalação?",
