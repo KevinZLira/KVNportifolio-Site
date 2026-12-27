@@ -610,7 +610,7 @@ body.kvn-storefront-active {
   text-wrap: pretty;
 }
 .wz .story h2 b {
-  font: 600 clamp(83.4px, 8.34vw, 127.88px)/0.76 var(--font-display);
+  font: 600 clamp(83.4px, 8.34vw, 127.88px) / 0.76 var(--font-display);
   color: var(--primary);
   letter-spacing: -0.08em;
 }
@@ -886,5 +886,114 @@ body.kvn-storefront-active {
   }
   .wz .plan .promo strong {
     font-size: 48px;
+  }
+}
+.wz .plans {
+  column-gap: 16px;
+}
+.wz .plans .plan {
+  grid-column: span 4;
+  padding: clamp(18px, 2vw, 32px);
+}
+.wz .trio {
+  --tone: #e4e8e0;
+  border-color: #616860;
+}
+.wz .trio .promo span {
+  color: #ced6ce;
+}
+.wz .plans h2 {
+  font-size: clamp(26px, 2.25vw, 34px);
+}
+.wz .plans .promo strong {
+  font-size: clamp(42px, 4.45vw, 64px);
+}
+.wz .plans .label {
+  font-size: 14px;
+}
+.wz .bundle {
+  border: 2px solid var(--tone);
+  background: #143431;
+}
+.wz .bundle li:last-child {
+  color: var(--tone);
+  font-weight: 700;
+}
+.wz .plans .buy {
+  text-align: center;
+  padding-inline: 10px;
+}
+.wz .reviews .row {
+  justify-content: space-between;
+}
+.wz .reviews small {
+  display: block;
+  margin-top: 12px;
+}
+.wz .reviews button {
+  padding: 12px 16px;
+  border: 1px solid #757975;
+}
+.wz .review-window {
+  overflow: auto;
+  scrollbar-width: thin;
+  margin-top: 32px;
+}
+.wz .review-track,
+.wz .review-group {
+  display: flex;
+  width: max-content;
+}
+.wz .review-track {
+  animation: review-scroll linear infinite;
+}
+.wz .review-track.paused,
+.wz .review-window:hover .review-track {
+  animation-play-state: paused;
+}
+.wz .review-group figure {
+  width: min(84vw, 390px);
+  padding: 24px;
+  border-left: 1px solid #424742;
+}
+.wz .review-group figcaption {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-weight: 600;
+}
+.wz .review-group img {
+  border-radius: 50%;
+  object-fit: cover;
+}
+.wz .review-group blockquote {
+  margin: 18px 0 0;
+  color: var(--sub);
+  overflow-wrap: anywhere;
+}
+@keyframes review-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wz .review-track {
+    animation: none;
+  }
+  .wz .review-group[aria-hidden="true"],
+  .wz .reviews button {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  .wz .reviews .row {
+    align-items: start;
+    flex-direction: column;
+  }
+  .wz .plans .plan {
+    padding: 22px;
+  }
+  .wz .plans .promo strong {
+    font-size: 52px;
   }
 }

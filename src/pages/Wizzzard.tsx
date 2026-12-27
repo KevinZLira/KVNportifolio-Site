@@ -1,9 +1,10 @@
+import Reviews from "../components/wizzzard/Reviews";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Extras } from "./PluginExtras";
 import { wizzzard, wizzzardFaq } from "../data/wizzzard";
 import {
-  bundlePrice,
+  bundles,
   getBundleHref,
   getWizzzardPurchaseHref,
   trackWizzzard,
@@ -99,7 +100,7 @@ export default function Wizzzard() {
   const [stickyVisible, setStickyVisible] = useState(false);
   const [zoom, setZoom] = useState(false);
   const purchaseHref = useMemo(() => getWizzzardPurchaseHref(search), [search]);
-  const bundleHref = useMemo(() => getBundleHref(search), [search]);
+
   const checkoutAvailable = purchaseHref.startsWith("https:");
 
   useEffect(() => {
@@ -296,6 +297,7 @@ export default function Wizzzard() {
             </figure>
           </article>
         </section>
+        <Reviews />
         <section className="tone" id="instalacao">
           <div className="wrap">
             <h2>Da compra ao primeiro efeito.</h2>
@@ -368,20 +370,6 @@ export default function Wizzzard() {
           <p>Conheça as outras ferramentas da KVN para o Premiere Pro.</p>
           <Extras />
         </section>
-        <section id="duvidas" className="wrap grid">
-          <div>
-            <h2>Dúvidas frequentes</h2>
-            <a href={"mailto:" + wizzzard.supportEmail}>Falar com a KVN</a>
-          </div>
-          <div>
-            {wizzzardFaq.map((q) => (
-              <details key={q.question}>
-                <summary>{q.question}</summary>
-                <p>{q.answer}</p>
-              </details>
-            ))}
-          </div>
-        </section>
         <section
           className="tone"
           id="comprar"
@@ -412,57 +400,83 @@ export default function Wizzzard() {
               </small>
               <Buy href={purchaseHref} placement="final" />
             </article>
-            <article className="plan bundle">
-              <div className="label">COMBO KVN</div>
-              <h2>TODOS OS PLUGINS KVN</h2>
-              <p>Dos efeitos ao enquadramento, tudo no Premiere Pro.</p>
-              <div className="cost">
-                <div className="promo">
-                  <span>Combo completo</span>
-                  <strong>{reais.format(bundlePrice)}</strong>
-                </div>
-                <b>
-                  Só {reais.format(bundlePrice - wizzzard.price)} a mais que o
-                  WIZZZARD
-                </b>
-              </div>
-              <ul>
-                <li>
-                  <b>WIZZZARD</b> Aplique efeitos e transições pelo teclado.
-                </li>
-                <li>
-                  <b>Copy &amp; Pasta</b> Cole imagens direto na timeline.
-                </li>
-                <li>
-                  <b>Safe Area</b> Confira as margens de Reels e TikTok.
-                </li>
-              </ul>
-              <small>
-                Pagamento único · Acesso vitalício
-                <br />
-                Guia de instalação para Windows e macOS
-              </small>
-              <a
-                className="buy"
-                href={bundleHref}
-                onClick={() =>
-                  trackWizzzard("checkout_click", {
-                    placement: "bundle",
-                    product_id: "combo-kvn",
-                    value: bundlePrice,
-                    destination: "email",
-                  })
-                }
-              >
-                Quero todos os plugins
-              </a>
-            </article>
+            {bundles.map((plan, index) => {
+              const full = index === 1;
+              return (
+                <article
+                  key={plan.id}
+                  className={full ? "plan bundle" : "plan trio"}
+                >
+                  <div className="label">
+                    {full ? "MELHOR CUSTO-BENEFÍCIO" : "COMBO INTERMEDIÁRIO"}
+                  </div>
+                  <h2>{plan.title}</h2>
+                  <p>
+                    {full
+                      ? "Leve também o KVN Importer para trazer vídeos ao projeto pelo link."
+                      : "Aplique efeitos, cole imagens e confira o enquadramento dos seus vídeos."}
+                  </p>
+                  <div className="cost">
+                    <div className="promo">
+                      <span>{plan.products.length} plugins</span>
+                      <strong>{reais.format(plan.price)}</strong>
+                    </div>
+                    <b>
+                      {full
+                        ? "Só " +
+                          reais.format(plan.price - bundles[0].price) +
+                          " a mais que o trio"
+                        : reais.format(plan.price - wizzzard.price) +
+                          " a mais que o WIZZZARD"}
+                    </b>
+                  </div>
+                  <ul>
+                    {plan.products.map((name) => (
+                      <li key={name}>{name}</li>
+                    ))}
+                  </ul>
+                  <small>
+                    Pagamento único · Acesso vitalício
+                    <br />
+                    Guia de instalação para Windows e macOS
+                  </small>
+                  <a
+                    className="buy"
+                    href={getBundleHref(search, plan)}
+                    onClick={() =>
+                      trackWizzzard("checkout_click", {
+                        placement: plan.id,
+                        product_id: plan.id,
+                        value: plan.price,
+                        destination: "email",
+                      })
+                    }
+                  >
+                    {full ? "Quero todos os plugins" : "Quero os três plugins"}
+                  </a>
+                </article>
+              );
+            })}
           </div>
           <small className="order-note">
             {checkoutAvailable
-              ? "Solicite o combo por e-mail."
+              ? "Solicite os combos por e-mail."
               : "Escolha uma opção para abrir o pedido no seu aplicativo de e-mail."}
           </small>
+        </section>
+        <section id="duvidas" className="wrap grid">
+          <div>
+            <h2>Dúvidas frequentes</h2>
+            <a href={"mailto:" + wizzzard.supportEmail}>Falar com a KVN</a>
+          </div>
+          <div>
+            {wizzzardFaq.map((q) => (
+              <details key={q.question}>
+                <summary>{q.question}</summary>
+                <p>{q.answer}</p>
+              </details>
+            ))}
+          </div>
         </section>
       </main>
       <footer className="wrap row">

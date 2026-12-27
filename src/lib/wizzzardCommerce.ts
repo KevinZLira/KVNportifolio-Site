@@ -87,13 +87,26 @@ export function trackWizzzard(
   // Purchases and accepted order bumps belong to the payment platform, never a CTA click.
 }
 
-export const bundlePrice = 57.9;
-export function getBundleHref(search: string) {
+const trio = ["WIZZZARD", "Copy & Pasta", "Safe Area"];
+export const bundles = [
+  { id: "combo-trio", title: "Trio KVN", price: 57.9, products: trio },
+  {
+    id: "combo-kvn",
+    title: "Todos os plugins KVN",
+    price: 59.9,
+    products: [...trio, "KVN Importer"],
+  },
+];
+export function getBundleHref(search: string, plan: (typeof bundles)[number]) {
   const reference = retainAttribution(search).toString();
-  const subject = "Comprar todos os plugins KVN";
+  const subject = "Comprar " + plan.title;
   const body =
-    "Olá! Quero adquirir o combo de todos os plugins KVN por " +
-    bundlePrice.toLocaleString("pt-BR", {
+    "Olá! Quero adquirir " +
+    plan.title +
+    " (" +
+    plan.products.join(", ") +
+    ") por " +
+    plan.price.toLocaleString("pt-BR", {
       style: "currency",
       currency: "BRL",
     }) +
