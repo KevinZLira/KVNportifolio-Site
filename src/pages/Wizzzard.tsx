@@ -1,3 +1,4 @@
+import { usePluginMotion } from "./usePluginMotion";
 import Reviews from "../components/wizzzard/Reviews";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
@@ -97,6 +98,7 @@ function Buy({ href, placement }: { href: string; placement: string }) {
 }
 
 export default function Wizzzard() {
+  usePluginMotion();
   const { search, hash } = useLocation();
   useEffect(() => {
     if (hash)

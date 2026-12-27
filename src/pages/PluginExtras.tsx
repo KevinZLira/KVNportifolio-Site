@@ -1,3 +1,4 @@
+import { usePluginMotion } from "./usePluginMotion";
 import { useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import "./Wizzzard.css";
@@ -71,6 +72,7 @@ export function Extras() {
   );
 }
 export default function PluginExtras({ slug }: { slug: Product }) {
+  usePluginMotion();
   const { search } = useLocation(),
     product = products[slug];
   useEffect(() => {
