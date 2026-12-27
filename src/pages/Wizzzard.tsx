@@ -207,8 +207,8 @@ export default function Wizzzard() {
             </p>
             <h3>Tecla personalizada</h3>
             <p>
-              No Windows, troque Ctrl + Alt + K pela combinação que preferir. No
-              Mac, use os Atalhos de Apps.
+              No Windows, configure seu atalho no painel do WIZZZARD. No Mac,
+              use os Atalhos de Apps.
             </p>
           </div>
           <img
@@ -216,22 +216,19 @@ export default function Wizzzard() {
             width="600"
             height="430"
             loading="lazy"
-            alt="Configuração de atalhos do WIZZZARD no Windows"
+            alt="Exemplo de atalho personalizável no painel do WIZZZARD para Windows"
           />
         </section>
         <section id="demonstracao" className="wiz-section wiz-evidence">
           <div className="wiz-shell">
-            <div className="wiz-keys" aria-label="Atalho padrão no Windows">
-              <kbd>Ctrl</kbd>
-              <kbd>Alt</kbd>
-              <kbd>K</kbd>
+            <div className="wiz-keys" aria-hidden="true">
+              <kbd>Seu atalho</kbd>
             </div>
             <div>
-              <h2>Do teclado direto pro clipe.</h2>
+              <h2>Você escolhe a tecla.</h2>
               <p>
-                No Windows, pressione Ctrl + Alt + K, digite o nome do efeito e
-                confirme com Enter. Com o fechamento automático ativo, a busca
-                sai da frente e você continua editando.
+                Defina uma tecla ou combinação para abrir o WIZZZARD. Depois,
+                use seu atalho, digite o nome do efeito e confirme com Enter.
               </p>
             </div>
           </div>
