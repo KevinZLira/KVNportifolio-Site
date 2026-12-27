@@ -30,23 +30,34 @@ const examples = [
 
 const shot =
   "https://i.ytimg.com/vi/" + wizzzard.videoId + "/maxresdefault.jpg";
+const vslId = import.meta.env.VITE_WIZZZARD_VSL_ID;
 function Capture({
   view,
 }: {
   view: "project" | "palette" | "recents" | "clip";
 }) {
+  const recent = view === "recents";
+  const project = view === "project";
   return (
     <div className={"capture " + view}>
       <img
-        src={shot}
-        alt={
-          view === "project"
-            ? "Busca do WIZZZARD sobre a timeline do Premiere Pro"
-            : "Paleta do plugin com Corte arredondado e Desfoque gaussiano nos recentes"
+        src={
+          project
+            ? shot
+            : recent
+              ? "/products/wizzzard/recents.png"
+              : "/products/wizzzard/search.png"
         }
-        width="1280"
-        height="720"
-        loading={view === "project" ? "eager" : "lazy"}
+        alt={
+          project
+            ? "Busca do WIZZZARD sobre a timeline do Premiere Pro"
+            : recent
+              ? "Corte arredondado e Ultra Key na lista de efeitos recentes"
+              : "Busca por arredondar com o resultado Corte arredondado"
+        }
+        width={project ? 1280 : recent ? 546 : 559}
+        height={project ? 720 : recent ? 269 : 198}
+        loading={project ? "eager" : "lazy"}
       />
     </div>
   );
@@ -178,21 +189,33 @@ export default function Wizzzard() {
             </small>
           </div>
           <figure className="mainshot">
-            <button
-              type="button"
-              aria-pressed={zoom}
-              aria-label="Ampliar busca do plugin"
-              onClick={() => {
-                setZoom(!zoom);
-                trackWizzzard("demo_open", {
-                  placement: "hero",
-                  view: zoom ? "project" : "palette",
-                });
-              }}
-            >
-              <Capture view={zoom ? "palette" : "project"} />
-              <span>{zoom ? "Ver projeto" : "Ampliar busca"}</span>
-            </button>
+            {vslId ? (
+              <iframe
+                className="vsl"
+                title="WIZZZARD no Premiere Pro"
+                src={
+                  "https://www.youtube-nocookie.com/embed/" +
+                  encodeURIComponent(vslId)
+                }
+                allowFullScreen
+              />
+            ) : (
+              <button
+                type="button"
+                aria-pressed={zoom}
+                aria-label="Ampliar busca do plugin"
+                onClick={() => {
+                  setZoom(!zoom);
+                  trackWizzzard("demo_open", {
+                    placement: "hero",
+                    view: zoom ? "project" : "palette",
+                  });
+                }}
+              >
+                <Capture view={zoom ? "palette" : "project"} />
+                <span>{zoom ? "Ver projeto" : "Ampliar busca"}</span>
+              </button>
+            )}{" "}
           </figure>
           <small className="platform">
             Windows e macOS · Premiere Pro com suporte a CEP
@@ -247,8 +270,8 @@ export default function Wizzzard() {
                 </span>
               </h2>
               <p>
-                Quer desfocar um rosto? Digite “desfoque” e aplique o efeito no
-                clipe selecionado. Seus painéis ficam no lugar.
+                Digite “arredondar” e pressione Enter para aplicar Corte
+                arredondado ao clipe selecionado.
               </p>
             </div>
             <figure>
