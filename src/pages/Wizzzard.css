@@ -295,36 +295,43 @@ body.kvn-storefront-active {
   text-underline-offset: 5px;
   color: var(--ink);
 }
-.wz #oferta {
-  background: #e3e7de;
-  color: #161916;
+.wz .vault {
+  background: #10180f;
   padding-block: var(--space);
+  border-block: 1px solid #36432c;
 }
-.wz #oferta p,
-.wz #oferta small {
-  color: #40483d;
+.wz .vault .vault-copy {
+  grid-column: span 5;
 }
-.wz .clip {
-  margin-top: 26px;
-  max-width: 380px;
+.wz .vault .label {
+  display: inline-block;
+  background: var(--primary);
+  padding: 6px 12px;
+  color: #102008;
+  font-weight: 700;
 }
-.wz .price {
-  padding-left: 12%;
-  border-left: 1px solid #afb6a9;
+.wz .vault h2 {
+  font-size: clamp(46px, 5vw, 76px);
+  margin: 20px 0 12px;
 }
-.wz .price strong {
-  font-size: clamp(56px, 6vw, 82px);
-  display: block;
-  margin: 20px 0;
+.wz .vault p {
+  max-width: 43ch;
 }
-.wz .price .buy {
+.wz .vault .buy {
   margin: 26px 0 12px;
-  width: 100%;
-  background: #162013;
-  color: white;
 }
-.wz .price .buy:hover {
-  background: #334c24;
+.wz .vault small {
+  display: block;
+}
+.wz .vault img {
+  grid-column: span 7;
+  width: 100%;
+  height: auto;
+  border: 1px solid #3a4735;
+  box-shadow: 0 20px 45px #0005;
+}
+.wz .vault .buy:hover {
+  background: #b1ff76;
 }
 .wz .extras,
 .wz #duvidas {
@@ -439,11 +446,7 @@ body.kvn-storefront-active {
   .wz #recursos {
     padding-block: 32px;
   }
-  .wz .price {
-    padding: 28px 0 0;
-    border: 0;
-    border-top: 1px solid #abb4a8;
-  }
+
   .wz .end {
     flex-direction: column;
     align-items: start;
@@ -556,21 +559,7 @@ body.kvn-storefront-active {
   font-size: clamp(29px, 2.6vw, 40px);
   color: var(--primary);
 }
-.wz .price .promo {
-  margin: 24px 0;
-}
-.wz .price .promo span {
-  font-size: 22px;
-  color: #a12824;
-}
-.wz .price .promo strong {
-  color: #226212;
-  font-size: clamp(60px, 6.2vw, 88px);
-  margin: 0;
-}
-.wz .price h3 + p {
-  margin-top: 10px;
-}
+
 .wz .dock .promo strong {
   font-size: 22px;
 }

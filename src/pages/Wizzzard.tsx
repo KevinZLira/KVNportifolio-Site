@@ -31,11 +31,7 @@ const examples = [
 const shot =
   "https://i.ytimg.com/vi/" + wizzzard.videoId + "/maxresdefault.jpg";
 const vslId = import.meta.env.VITE_WIZZZARD_VSL_ID;
-function Capture({
-  view,
-}: {
-  view: "project" | "palette" | "recents" | "clip";
-}) {
+function Capture({ view }: { view: "project" | "palette" | "recents" }) {
   const recent = view === "recents";
   const project = view === "project";
   return (
@@ -103,7 +99,10 @@ function Buy({ href, placement }: { href: string; placement: string }) {
 export default function Wizzzard() {
   const { search, hash } = useLocation();
   useEffect(() => {
-    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
+    if (hash)
+      document
+        .getElementById(hash === "#oferta" ? "comprar" : hash.slice(1))
+        ?.scrollIntoView();
   }, [hash]);
   const [example, setExample] = useState(examples[0]);
   const plansRef = useRef<HTMLElement>(null);
@@ -138,15 +137,19 @@ export default function Wizzzard() {
     const hero = heroRef.current;
     if (!hero) return;
     const plans = plansRef.current;
-    if (!plans) return;
+    const vault = document.getElementById("vault");
+    if (!plans || !vault) return;
     const observer = new IntersectionObserver(() => {
+      const bounds = vault.getBoundingClientRect();
       setStickyVisible(
         hero.getBoundingClientRect().bottom <= 0 &&
+          (bounds.bottom <= 0 || bounds.top >= window.innerHeight) &&
           plans.getBoundingClientRect().top >= window.innerHeight,
       );
     });
     observer.observe(hero);
     observer.observe(plans);
+    observer.observe(vault);
     return () => observer.disconnect();
   }, []);
 
@@ -357,35 +360,44 @@ export default function Wizzzard() {
             </p>
           </div>
         </section>
-        <section id="oferta">
+        <section id="vault" className="vault">
           <div className="wrap grid">
-            <div>
-              <h2>WIZZZARD</h2>
+            <div className="vault-copy">
+              <div className="label">PLUGIN 100% GRATUITO</div>
+              <h2>KVN Vault</h2>
+              <h3>Sua biblioteca dentro do Premiere Pro.</h3>
               <p>
-                Busca de efeitos e transições, favoritos, histórico e atalho
-                personalizável no Premiere Pro.
+                Organize suas transições, efeitos sonoros (SFX), memes e outros
+                arquivos em pastas. Busque pelo nome, confira a prévia e
+                adicione o que quiser à timeline.
               </p>
-              <Capture view="clip" />
-            </div>
-            <div className="price">
-              <div className="label">LICENÇA PESSOAL</div>
-              <Promo />
-              <h3>
-                Economize{" "}
-                {reais.format(wizzzard.originalPrice - wizzzard.price)}
-              </h3>
-              <p>Pagamento único com acesso vitalício.</p>
-              <p>
-                Instale nos seus computadores com Windows ou macOS. Sem chave de
-                ativação e sem mensalidade.
-              </p>
-              <Buy href={purchaseHref} placement="offer" />
+              <a
+                className="buy"
+                href={
+                  "mailto:" +
+                  wizzzard.supportEmail +
+                  "?subject=" +
+                  encodeURIComponent("Quero o KVN Vault gratuito") +
+                  "&body=" +
+                  encodeURIComponent(
+                    "Olá! Gostaria de receber o link de instalação do KVN Vault gratuito para o Premiere Pro.",
+                  )
+                }
+              >
+                Quero o KVN Vault grátis
+              </a>
               <small>
-                {checkoutAvailable
-                  ? "Você pode comprar apenas o WIZZZARD."
-                  : "O botão abre seu e-mail com o pedido pronto para enviar."}
+                Solicite por e-mail. Não é preciso comprar o WIZZZARD.
               </small>
             </div>
+            <img
+              src="/products/kvn-vault.webp"
+              width="1440"
+              height="1080"
+              loading="lazy"
+              decoding="async"
+              alt="Biblioteca do KVN Vault com pastas, busca e prévia de um fundo para adicionar à timeline"
+            />
           </div>
         </section>
         <section className="wrap extras" id="complementos">
