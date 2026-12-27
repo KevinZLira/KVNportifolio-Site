@@ -89,11 +89,18 @@ export function trackWizzzard(
 
 const trio = ["WIZZZARD", "Copy & Pasta", "Safe Area"];
 export const bundles = [
-  { id: "combo-trio", title: "Trio KVN", price: 57.9, products: trio },
+  {
+    id: "combo-trio",
+    title: "Trio KVN",
+    price: 57.9,
+    originalPrice: 127,
+    products: trio,
+  },
   {
     id: "combo-kvn",
     title: "Todos os plugins KVN",
     price: 59.9,
+    originalPrice: 157,
     products: [...trio, "KVN Importer"],
   },
 ];

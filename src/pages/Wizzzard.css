@@ -814,9 +814,7 @@ body.kvn-storefront-active {
   color: var(--tone);
   margin: 6px 0 12px;
 }
-.wz .bundle .promo span {
-  color: #d2e6bf;
-}
+
 .wz .plan b {
   color: var(--tone);
   font-weight: 600;
@@ -891,13 +889,11 @@ body.kvn-storefront-active {
   padding: clamp(18px, 2vw, 32px);
 }
 .wz .trio {
-  --tone: #69afff;
-  background: #152338;
-  border-color: #437cbf;
+  --tone: #b1c2d5;
+  background: #242b33;
+  border-color: #536373;
 }
-.wz .trio .promo span {
-  color: #c5dcfa;
-}
+
 .wz .plans h2 {
   font-size: clamp(26px, 2.25vw, 34px);
 }
@@ -959,9 +955,12 @@ body.kvn-storefront-active {
   gap: 14px;
   font-weight: 600;
 }
-.wz .review-group img {
+.wz .review-group .portrait {
   border-radius: 50%;
-  object-fit: cover;
+  width: 50px;
+  height: 50px;
+  background-image: url(/products/wizzzard/portraits.webp);
+  background-size: 500% 200%;
 }
 .wz .review-group blockquote {
   margin: 18px 0 0;
@@ -992,5 +991,52 @@ body.kvn-storefront-active {
   }
   .wz .plans .promo strong {
     font-size: 52px;
+  }
+}
+
+.wz .bundle .upgrade {
+  display: block;
+  font-size: 14px;
+  line-height: 1.4;
+  margin-top: 4px;
+}
+.wz .bundle li:last-child {
+  background: #80f42514;
+  padding: 10px 12px 10px 32px;
+  border-left: 2px solid var(--primary);
+}
+.wz .bundle li:last-child:before {
+  left: 8px;
+}
+.wz .plans .bundle .label {
+  justify-self: stretch;
+  text-align: center;
+  align-self: stretch;
+  letter-spacing: 0.04em;
+}
+.wz .plans .bundle .promo strong {
+  font-size: clamp(46px, 5vw, 72px);
+}
+.wz .plans .bundle .buy {
+  font-weight: 800;
+}
+.wz .review-group .stars {
+  display: block;
+  color: var(--primary);
+  letter-spacing: 2px;
+  font-size: 15px;
+}
+.wz .review-window {
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wz .review-window {
+    overflow-x: auto;
+  }
+}
+@media (min-width: 1100px) {
+  .wz .plans .bundle {
+    margin-block: -16px;
+    padding-block: calc(clamp(18px, 2vw, 32px) + 16px);
   }
 }

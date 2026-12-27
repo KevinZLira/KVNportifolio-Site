@@ -413,26 +413,31 @@ export default function Wizzzard() {
                   <h2>{plan.title}</h2>
                   <p>
                     {full
-                      ? "Leve também o KVN Importer para trazer vídeos ao projeto pelo link."
+                      ? "Importe vídeos pelo link e leve todos os recursos do Trio KVN."
                       : "Aplique efeitos, cole imagens e confira o enquadramento dos seus vídeos."}
                   </p>
                   <div className="cost">
                     <div className="promo">
-                      <span>{plan.products.length} plugins</span>
+                      <span>
+                        De <s>{reais.format(plan.originalPrice)}</s> por
+                      </span>
                       <strong>{reais.format(plan.price)}</strong>
                     </div>
                     <b>
-                      {full
-                        ? "Só " +
-                          reais.format(plan.price - bundles[0].price) +
-                          " a mais que o trio"
-                        : reais.format(plan.price - wizzzard.price) +
-                          " a mais que o WIZZZARD"}
+                      Economize {reais.format(plan.originalPrice - plan.price)}
                     </b>
                   </div>
                   <ul>
                     {plan.products.map((name) => (
-                      <li key={name}>{name}</li>
+                      <li key={name}>
+                        {name}
+                        {full && name === "KVN Importer" && (
+                          <span className="upgrade">
+                            Só {reais.format(plan.price - bundles[0].price)} a
+                            mais que o trio
+                          </span>
+                        )}
+                      </li>
                     ))}
                   </ul>
                   <small>

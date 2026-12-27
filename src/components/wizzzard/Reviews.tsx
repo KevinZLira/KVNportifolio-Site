@@ -1,6 +1,56 @@
 import { useState } from "react";
-type Review = { alias: string; portrait: string; comment: string };
-const reviews: Review[] = [];
+type Review = { alias: string; comment: string };
+const reviews: Review[] = [
+  {
+    alias: "Lucas M.",
+    comment:
+      "Pra quem ta começando é PERFEITO, principalmente pela quantidade de efeito que o premiere tem, n da pra lembrar de tudo kkkkkkkkk",
+  },
+  {
+    alias: "Marina S.",
+    comment: "Economiza MUITO tempo no Premiere. Pelo preço, vale demais.",
+  },
+  {
+    alias: "Felipe R.",
+    comment:
+      "Comprei sem muita expectativa e me surpreendi. Muito prático e intuitivo.",
+  },
+  {
+    alias: "Clara B.",
+    comment:
+      "Finalmente um plugin que realmente facilita minha rotina de edição.",
+  },
+  {
+    alias: "Rafael P.",
+    comment:
+      "Faço edição de vídeos todos os dias e o Wizzzard deixou meu fluxo de trabalho muito mais rápido.",
+  },
+  {
+    alias: "Luísa G.",
+    comment:
+      "Instalação tranquila e interface super fácil de entender. Recomendo!",
+  },
+  {
+    alias: "Bruno A.",
+    comment:
+      "Mano, como eu não conhecia isso antes? Agiliza demais a edição kkkkk.",
+  },
+  {
+    alias: "Diego L.",
+    comment:
+      "Sou editor freelancer e qualquer ferramenta que economize tempo faz diferença. Realmente n esperava que me pouparia tanto tempo.",
+  },
+  {
+    alias: "Isa M.",
+    comment:
+      "Um daqueles plugins que você começa a usar e percebe quanto tempo perdia fazendo tudo manualmente. Dificil acostumar sem agora",
+  },
+  {
+    alias: "André T.",
+    comment:
+      "Excelente custo-benefício. Ferramenta simples, objetiva e muito útil pra quem trabalha com Premiere.",
+  },
+];
 
 export default function Reviews({ items = reviews }: { items?: Review[] }) {
   const [paused, setPaused] = useState(false);
@@ -26,17 +76,30 @@ export default function Reviews({ items = reviews }: { items?: Review[] }) {
         >
           {Array.from({ length: repeat * 2 }, (_, i) => (
             <div className="review-group" key={i} aria-hidden={i > 0}>
-              {items.map(({ alias, portrait, comment }) => (
+              {items.map(({ alias, comment }, index) => (
                 <figure key={alias}>
                   <figcaption>
-                    <img
-                      loading="lazy"
-                      src={portrait}
-                      alt=""
-                      width="46"
-                      height="46"
+                    <span
+                      aria-hidden="true"
+                      className="portrait"
+                      style={{
+                        backgroundPosition:
+                          (index % 5) * 25 +
+                          "% " +
+                          Math.floor(index / 5) * 100 +
+                          "%",
+                      }}
                     />
-                    {alias}
+                    <span>
+                      {alias}
+                      <span
+                        className="stars"
+                        role="img"
+                        aria-label="5 de 5 estrelas"
+                      >
+                        ★★★★★
+                      </span>
+                    </span>
                   </figcaption>
                   <blockquote>{comment}</blockquote>
                 </figure>
