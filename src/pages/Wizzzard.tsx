@@ -32,18 +32,54 @@ const examples = [
   },
 ];
 
-function Buy({
-  href,
-  placement,
-  secondary = false,
+const shot =
+  "https://i.ytimg.com/vi/" + wizzzard.videoId + "/maxresdefault.jpg";
+function Capture({
+  view,
 }: {
-  href: string;
-  placement: string;
-  secondary?: boolean;
+  view: "project" | "palette" | "recents" | "clip";
 }) {
   return (
+    <div className={"capture " + view}>
+      <img
+        src={shot}
+        alt={
+          view === "project"
+            ? "Busca do WIZZZARD sobre a timeline do Premiere Pro"
+            : "Paleta do plugin com Corte arredondado e Desfoque gaussiano nos recentes"
+        }
+        width="1280"
+        height="720"
+        loading={view === "project" ? "eager" : "lazy"}
+      />
+    </div>
+  );
+}
+function Brand() {
+  return (
+    <Link to="/" aria-label="KVN — página inicial">
+      <img src="/logo-kvn-tight.svg" width="78" height="28" alt="KVN" />
+    </Link>
+  );
+}
+const reais = new Intl.NumberFormat("pt-BR", {
+  style: "currency",
+  currency: "BRL",
+});
+function Promo() {
+  return (
+    <div className="promo">
+      <span>
+        De <s>{reais.format(wizzzard.originalPrice)}</s> por
+      </span>
+      <strong>{wizzzard.priceLabel}</strong>
+    </div>
+  );
+}
+function Buy({ href, placement }: { href: string; placement: string }) {
+  return (
     <a
-      className={`wiz-button${secondary ? " wiz-button-secondary" : ""}`}
+      className="buy"
       href={href}
       onClick={() =>
         trackWizzzard("checkout_click", {
@@ -62,7 +98,7 @@ export default function Wizzzard() {
   const [example, setExample] = useState(examples[0]);
   const heroRef = useRef<HTMLElement>(null);
   const [stickyVisible, setStickyVisible] = useState(false);
-  const [system, setSystem] = useState<"windows" | "mac">("windows");
+  const [zoom, setZoom] = useState(false);
   const purchaseHref = useMemo(() => getWizzzardPurchaseHref(search), [search]);
   const checkoutAvailable = purchaseHref.startsWith("https:");
 
@@ -101,363 +137,295 @@ export default function Wizzzard() {
   }, []);
 
   return (
-    <div className="wiz">
-      <a className="wiz-skip" href="#wiz-main">
-        Pular para o conteúdo
-      </a>
-      <header className="wiz-header">
-        <div className="wiz-shell wiz-header-inner">
-          <Link to="/" className="wiz-brand" aria-label="KVN — página inicial">
-            KVN
-          </Link>
-          <nav aria-label="Navegação do produto">
-            <a href="#recursos">Recursos</a>
+    <div className="wz">
+      <header>
+        <div className="wrap row">
+          <Brand />
+          <nav>
+            <a href="#recursos">Funcionalidades</a>
             <a href="#instalacao">Instalação</a>
-            <a href="#duvidas">Dúvidas</a>
+            <a href="#duvidas">FAQ</a>
           </nav>
-          <a className="wiz-header-buy" href="#oferta">
-            Ver oferta
-          </a>
+          <Buy href={purchaseHref} placement="header" />
         </div>
       </header>
-
-      <main id="wiz-main">
-        <section
-          id="inicio"
-          className="wiz-hero wiz-shell"
-          ref={heroRef}
-          aria-labelledby="wiz-hero-heading"
-        >
-          <div className="wiz-hero-copy">
-            <p className="wiz-eyebrow">WIZZZARD PARA PREMIERE PRO</p>
-            <h1 id="wiz-hero-heading">
-              Seu efeito favorito
-              <br />
-              <em>a um atalho de distância.</em>
-            </h1>
-            <p className="wiz-lead">
-              Busque e aplique efeitos e transições pelo teclado, direto na
-              timeline do Premiere Pro.
-            </p>
-            <div className="wiz-hero-purchase">
-              <Buy href={purchaseHref} placement="hero" />
-              <strong className="wiz-price-inline">
-                {wizzzard.priceLabel}
-              </strong>
+      <main>
+        <section id="inicio" ref={heroRef} className="wrap grid hero">
+          <div className="pitch">
+            <div className="label">
+              WIZZZARD <span>/</span> ADOBE PREMIERE PRO
             </div>
-            <p className="wiz-purchase-caption">
-              Pagamento único · Acesso vitalício
-              {!checkoutAvailable && " · Pedido por e-mail"}
+            <h1>
+              Aplique efeitos
+              <br />
+              sem trocar <br />
+              de painel.
+            </h1>
+            <p>
+              Selecione o clipe, use seu atalho e digite o nome do efeito ou da
+              transição. Aperte Enter e continue editando.
             </p>
+            <div className="row action">
+              <Buy href={purchaseHref} placement="hero" />
+              <Promo />
+            </div>
+            <small>
+              Pagamento único · Acesso vitalício
+              {!checkoutAvailable && " · Por e-mail"}
+            </small>
           </div>
-          <div className="wiz-stage">
-            <img
-              src={`https://i.ytimg.com/vi/${wizzzard.videoId}/maxresdefault.jpg`}
-              width="1280"
-              height="720"
-              alt="Busca do plugin aberta sobre um projeto no Premiere Pro"
-              fetchPriority="high"
-            />
-          </div>
-        </section>
-        <section id="fluxo" className="wiz-section wiz-comparison">
-          <div className="wiz-shell">
-            <h2>O que muda no seu próximo corte?</h2>
-            <div
-              className="wiz-examples"
-              role="group"
-              aria-label="Escolha uma tarefa"
+          <figure className="mainshot">
+            <button
+              type="button"
+              aria-pressed={zoom}
+              aria-label="Ampliar busca do plugin"
+              onClick={() => {
+                setZoom(!zoom);
+                trackWizzzard("demo_open", {
+                  placement: "hero",
+                  view: zoom ? "project" : "palette",
+                });
+              }}
             >
+              <Capture view={zoom ? "palette" : "project"} />
+              <span>{zoom ? "Ver projeto" : "Ampliar busca"}</span>
+            </button>
+          </figure>
+          <small className="platform">
+            Windows e macOS · Premiere Pro com suporte a CEP
+          </small>
+        </section>
+        <section id="fluxo" className="tone">
+          <div className="wrap">
+            <h2>O mesmo corte, por dois caminhos.</h2>
+            <div className="tabs" role="group" aria-label="Tarefa">
               {examples.map((item) => (
                 <button
                   key={item.task}
-                  type="button"
-                  aria-pressed={example === item}
-                  onClick={() => setExample(item)}
+                  aria-pressed={item === example}
+                  onClick={() => {
+                    setExample(item);
+                    trackWizzzard("demo_open", {
+                      placement: "comparison",
+                      task: item.task,
+                    });
+                  }}
                 >
                   {item.task}
                 </button>
               ))}
             </div>
-            <div className="wiz-compare-grid" aria-live="polite">
-              <div>
-                <h3>Pelo painel Efeitos</h3>
-                <p>{example.before}</p>
-              </div>
-              <div>
-                <h3>Com o WIZZZARD</h3>
-                <p>{example.after}</p>
-              </div>
+            <div className="grid compare" aria-live="polite">
+              {[example.before, example.after].map((body, i) => (
+                <article key={body}>
+                  <h3>{i ? "Com WIZZZARD" : "Fluxo tradicional"}</h3>
+                  <p>{body}</p>
+                </article>
+              ))}
             </div>
-            <Buy href={purchaseHref} placement="workflow" secondary />
+            <div className="row end">
+              <p>
+                A busca abre sobre o projeto e pode fechar sozinha depois de
+                aplicar.
+              </p>
+              <Buy href={purchaseHref} placement="workflow" />
+            </div>
           </div>
         </section>
-        <section id="recursos" className="wiz-section wiz-shell wiz-features">
-          <h2>Seu atalho, do seu jeito.</h2>
-          <div>
-            <h3>Busca por nome</h3>
-            <p>
-              Encontre efeitos e transições sem abrir pastas no painel do
-              Premiere.
-            </p>
-            <h3>Favoritos e recentes</h3>
-            <p>
-              Marque o que você usa sempre ou volte ao histórico para repetir o
-              último efeito em outro clipe.
-            </p>
-            <h3>Tecla personalizada</h3>
-            <p>
-              No Windows, configure seu atalho no painel do WIZZZARD. No Mac,
-              use os Atalhos de Apps.
-            </p>
-          </div>
-          <img
-            src={wizzzard.shortcutImage}
-            width="600"
-            height="430"
-            loading="lazy"
-            alt="Exemplo de atalho personalizável no painel do WIZZZARD para Windows"
-          />
-        </section>
-        <section id="demonstracao" className="wiz-section wiz-evidence">
-          <div className="wiz-shell">
-            <div className="wiz-keys" aria-hidden="true">
-              <kbd>Seu atalho</kbd>
+        <section className="wrap" id="recursos">
+          <article className="grid story">
+            <div>
+              <h2>Busque pelo nome.</h2>
+              <p>
+                Quer desfocar um rosto? Digite “desfoque” e aplique o efeito no
+                clipe selecionado. Seus painéis ficam no lugar.
+              </p>
             </div>
+            <figure>
+              <Capture view="palette" />
+            </figure>
+          </article>
+          <article className="grid story reverse">
+            <div>
+              <h2>Repita o efeito no próximo take.</h2>
+              <p>
+                Escolha o último efeito nos recentes. Se ele faz parte de toda
+                edição, marque a estrela para guardar nos favoritos.
+              </p>
+            </div>
+            <figure>
+              <Capture view="recents" />
+            </figure>
+          </article>
+          <article className="grid story">
             <div>
               <h2>Você escolhe a tecla.</h2>
               <p>
-                Defina uma tecla ou combinação para abrir o WIZZZARD. Depois,
-                use seu atalho, digite o nome do efeito e confirme com Enter.
+                Defina uma tecla ou combinação para abrir a busca sem mudar os
+                atalhos que já usa.
               </p>
             </div>
-          </div>
+            <figure>
+              <img
+                src={wizzzard.shortcutImage}
+                width="600"
+                height="430"
+                loading="lazy"
+                alt="Exemplo de atalho configurado no painel do Windows"
+              />
+            </figure>
+          </article>
         </section>
-        <section
-          id="instalacao"
-          className="wiz-section wiz-install wiz-shell"
-          aria-labelledby="wiz-install-heading"
-        >
-          <h2 id="wiz-install-heading">Como instalar</h2>
-          <div className="wiz-install-grid">
-            <div className="wiz-install-instructions">
-              <div
-                className="wiz-os-tabs"
-                role="group"
-                aria-label="Instruções por sistema"
-              >
-                <button
-                  type="button"
-                  aria-pressed={system === "windows"}
-                  onClick={() => setSystem("windows")}
-                >
-                  Windows
-                </button>
-                <button
-                  type="button"
-                  aria-pressed={system === "mac"}
-                  onClick={() => setSystem("mac")}
-                >
-                  macOS
-                </button>
-              </div>
-              {system === "windows" ? (
-                <ol>
-                  <li>
-                    <strong>Receba o instalador.</strong>
-                    <p>
-                      A entrega é feita por e-mail e WhatsApp, com as
-                      orientações da KVN.
-                    </p>
-                  </li>
-                  <li>
-                    <strong>Instale com o Premiere fechado.</strong>
-                    <p>
-                      O executável reúne a extensão e o auxiliar de atalhos.
-                    </p>
-                  </li>
-                  <li>
-                    <strong>Escolha a tecla e edite.</strong>
-                    <p>
-                      Abra Janela &gt; Extensões &gt; KVN Console - Atalhos.
-                      Configure a abertura da busca e conclua.
-                    </p>
-                  </li>
-                </ol>
-              ) : (
-                <ol>
-                  <li>
-                    <strong>Receba a extensão e o guia.</strong>
-                    <p>
-                      A entrega inclui as orientações para instalação no macOS.
-                    </p>
-                  </li>
-                  <li>
-                    <strong>Instale a extensão CEP.</strong>
-                    <p>
-                      Siga o procedimento manual do guia e reinicie o Premiere.
-                    </p>
-                  </li>
-                  <li>
-                    <strong>Configure o atalho no sistema.</strong>
-                    <p>
-                      Em Atalhos de Apps, selecione Adobe Premiere Pro e o
-                      título de menu KVN Console.
-                    </p>
-                  </li>
-                </ol>
-              )}
-            </div>
-            <div className="wiz-specs">
-              <h3>Compatibilidade</h3>
-              <p>
-                O plugin usa extensões CEP. Antes da compra, confirme se a sua
-                versão do Premiere tem suporte.
-              </p>
-              <a
-                className="wiz-text-link"
-                href={`mailto:${wizzzard.supportEmail}`}
-              >
-                Consultar a KVN
-              </a>
-            </div>
-          </div>
-        </section>
-
-        <section
-          id="oferta"
-          className="wiz-section wiz-offer"
-          aria-labelledby="wiz-offer-heading"
-        >
-          <div className="wiz-shell wiz-offer-grid">
-            <div>
-              <p className="wiz-eyebrow">WIZZZARD PARA PREMIERE PRO</p>
-              <h2 id="wiz-offer-heading">
-                Pague uma vez.
-                <br />
-                Edite sem mensalidade.
-              </h2>
-              <ul className="wiz-included">
-                <li>Busca de efeitos e transições pelo teclado</li>
-                <li>Atalho personalizável, favoritos e histórico</li>
-                <li>Licença pessoal para seus computadores</li>
-                <li>Guia de instalação para Windows e macOS</li>
-              </ul>
-            </div>
-            <div className="wiz-offer-details">
-              <p>WIZZZARD · Licença pessoal</p>
-              <strong>{wizzzard.priceLabel}</strong>
-              <p>Pagamento único · Acesso vitalício</p>
-              <Buy href={purchaseHref} placement="offer" />
-              {!checkoutAvailable && (
-                <small>
-                  O botão abre seu aplicativo de e-mail com o pedido pronto.
-                  Você só precisa enviar.
-                </small>
-              )}
-            </div>
-          </div>
-        </section>
-        <section
-          id="complementos"
-          className="wiz-section wiz-complements wiz-shell"
-          aria-labelledby="wiz-complements-heading"
-        >
-          <h2 id="wiz-complements-heading">Complete seu workflow.</h2>
-          <p>Complementos opcionais na compra. O WIZZZARD funciona sozinho.</p>
-          <div className="wiz-complement-grid">
-            <article className="wiz-complement">
-              <div className="wiz-complement-media">
-                <DemoPlayer
-                  videoId={wizzzard.copyVideoId}
-                  title="Demonstração do Copy & Pasta"
-                  placement="complement-copy-pasta"
-                />
-              </div>
-              <div className="wiz-complement-content">
-                <h3>Copy &amp; Pasta</h3>
+        <section className="tone" id="instalacao">
+          <div className="wrap">
+            <h2>Da compra ao primeiro efeito.</h2>
+            <ol className="grid steps">
+              <li>
+                <h3>Receba os arquivos</h3>
                 <p>
-                  Copie uma imagem de outro aplicativo e insira no Premiere, sem
-                  salvar e importar manualmente.
+                  Você recebe o plugin e o guia de instalação por e-mail e
+                  WhatsApp.
                 </p>
-              </div>
+              </li>
+              <li>
+                <h3>Instale no seu sistema</h3>
+                <p>
+                  No Windows, feche o Premiere e rode o instalador. No Mac, siga
+                  a instalação manual da extensão CEP e reinicie o Premiere.
+                </p>
+              </li>
+              <li>
+                <h3>Defina seu atalho</h3>
+                <p>
+                  No Windows, abra Janela › Extensões › KVN Console - Atalhos.
+                  No Mac, use Atalhos de Apps com o título KVN Console.
+                </p>
+              </li>
+            </ol>
+            <p className="tech">
+              O plugin ainda aparece como KVN Console nos menus. A extensão
+              requer Premiere Pro 14+ e CEP 9+.{" "}
+              <a href={"mailto:" + wizzzard.supportEmail}>
+                Confirme sua versão com a KVN
+              </a>
+              . Licença pessoal, sem chave de ativação.
+            </p>
+          </div>
+        </section>
+        <section id="oferta">
+          <div className="wrap grid">
+            <div>
+              <h2>WIZZZARD</h2>
+              <p>
+                Busca de efeitos e transições, favoritos, histórico e atalho
+                personalizável no Premiere Pro.
+              </p>
+              <Capture view="clip" />
+            </div>
+            <div className="price">
+              <div className="label">LICENÇA PESSOAL</div>
+              <Promo />
+              <h3>
+                Economize{" "}
+                {reais.format(wizzzard.originalPrice - wizzzard.price)}
+              </h3>
+              <p>Pagamento único com acesso vitalício.</p>
+              <p>
+                Instale nos seus computadores com Windows ou macOS. Sem chave de
+                ativação e sem mensalidade.
+              </p>
+              <Buy href={purchaseHref} placement="offer" />
+              <small>
+                {checkoutAvailable
+                  ? "Você pode comprar apenas o WIZZZARD."
+                  : "O botão abre seu e-mail com o pedido pronto para enviar."}
+              </small>
+            </div>
+          </div>
+        </section>
+        <section className="wrap extras" id="complementos">
+          <h2>Complete seu workflow.</h2>
+          <p>
+            Conheça os adicionais opcionais da KVN. O WIZZZARD funciona sozinho.
+          </p>
+          <div className="grid">
+            <article>
+              <DemoPlayer
+                placement="copy"
+                videoId={wizzzard.copyVideoId}
+                title="Copy & Pasta no Premiere"
+              />
+              <h3>Copy &amp; Pasta</h3>
+              <p>
+                Copie uma imagem do navegador e cole na timeline. Pule a etapa
+                de salvar e importar o arquivo manualmente.
+              </p>
             </article>
-            <article className="wiz-complement">
-              <div className="wiz-complement-media wiz-safe-preview">
+            <article>
+              <div className="safe">
                 <img
                   src={wizzzard.safeAreaImage}
                   width="380"
                   height="1025"
                   loading="lazy"
-                  decoding="async"
-                  alt="Interface real do KVN Safe Area com guias de Instagram e TikTok ativadas"
+                  alt="Guias para Instagram Reels e TikTok no painel Safe Area"
                 />
               </div>
-              <div className="wiz-complement-content">
-                <h3>Safe Area</h3>
-                <p>
-                  Adicione guias de margem para Reels e TikTok na sequência.
-                  Confira o enquadramento e oculte as guias antes de exportar.
-                </p>
-              </div>
+              <h3>Safe Area</h3>
+              <p>
+                Confira se a interface do Reels ou do TikTok vai cobrir seus
+                textos. Ajuste a posição e oculte as guias antes de exportar.
+              </p>
             </article>
           </div>
-        </section>
-
-        <section
-          id="duvidas"
-          className="wiz-section wiz-faq wiz-shell"
-          aria-labelledby="wiz-faq-heading"
-        >
-          <div>
-            <h2 id="wiz-faq-heading">Dúvidas frequentes</h2>
+          <div className="row end">
+            <p>
+              {checkoutAvailable
+                ? "No checkout, você decide quais adicionais incluir."
+                : "Se quiser um adicional, peça os valores por e-mail."}
+            </p>
+            <Buy href={purchaseHref} placement="extras" />
           </div>
-          <div className="wiz-faq-list">
-            {wizzzardFaq.map((item) => (
-              <details key={item.question}>
-                <summary>
-                  {item.question}
-                  <span aria-hidden="true">+</span>
-                </summary>
-                <p>{item.answer}</p>
+        </section>
+        <section id="duvidas" className="wrap grid">
+          <div>
+            <h2>Dúvidas frequentes</h2>
+            <a href={"mailto:" + wizzzard.supportEmail}>Falar com a KVN</a>
+          </div>
+          <div>
+            {wizzzardFaq.map((q) => (
+              <details key={q.question}>
+                <summary>{q.question}</summary>
+                <p>{q.answer}</p>
               </details>
             ))}
           </div>
         </section>
-
-        <section
-          className="wiz-section wiz-final"
-          aria-labelledby="wiz-final-heading"
-        >
-          <div className="wiz-shell">
-            <h2 id="wiz-final-heading">
-              Seu próximo efeito <em>está a um atalho.</em>
-            </h2>
-            <div className="wiz-final-buy">
-              <Buy href={purchaseHref} placement="final" />
-              <p>
-                {wizzzard.priceLabel}
-                <span>Pagamento único · Acesso vitalício</span>
-              </p>
+        <section className="tone">
+          <div className="wrap grid closing">
+            <div>
+              <h2>Seu próximo efeito, direto na timeline.</h2>
+              <div className="row action">
+                <Buy href={purchaseHref} placement="final" />
+                <Promo />
+              </div>
+              <small>Pagamento único · Acesso vitalício</small>
             </div>
+            <Capture view="palette" />
           </div>
         </section>
       </main>
-      <footer className="wiz-footer">
-        <div className="wiz-shell">
-          <Link to="/">KVN · Kevin Lira</Link>
-          <a href={`mailto:${wizzzard.supportEmail}`}>Suporte</a>
-        </div>
+      <footer className="wrap row">
+        <Brand />
+        <small>© Kevin Lira</small>
+        <a href={"mailto:" + wizzzard.supportEmail}>Suporte</a>
       </footer>
-      <div
-        className={`wiz-mobile-purchase${stickyVisible ? " is-visible" : ""}`}
-        inert={!stickyVisible}
-      >
-        <span>
-          WIZZZARD<strong>{wizzzard.priceLabel}</strong>
-        </span>
-        <Buy href={purchaseHref} placement="mobile-sticky" />
-      </div>
+      {stickyVisible && (
+        <div className="dock row">
+          <Promo />
+          <Buy href={purchaseHref} placement="mobile-sticky" />
+        </div>
+      )}
     </div>
   );
 }

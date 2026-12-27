@@ -3,6 +3,7 @@
 export const wizzzard = {
   name: "WIZZZARD",
   price: 39.9,
+  originalPrice: 97.99,
   currency: "BRL",
   priceLabel: "R$ 39,90",
   checkoutUrl: import.meta.env.VITE_WIZZZARD_CHECKOUT_URL as string | undefined,
@@ -14,13 +15,47 @@ export const wizzzard = {
 };
 
 export const wizzzardFaq = [
-  { question: "O que o WIZZZARD faz dentro do Premiere?", answer: "Ele abre uma paleta de busca para encontrar e aplicar efeitos e transições ao clipe selecionado. Você também pode guardar favoritos, acessar o histórico e escolher o atalho de abertura." },
-  { question: "Funciona no Windows e no macOS?", answer: "Existem instruções para os dois sistemas. No Windows, a extensão e o auxiliar de atalhos são instalados pelo mesmo executável. No macOS, a extensão é instalada manualmente e o atalho é configurado nos Atalhos de Apps do sistema." },
-  { question: "Qual versão do Premiere Pro preciso ter?", answer: "O produto usa extensões CEP. O manifesto técnico declara Premiere Pro 14 ou superior com CEP 9 ou superior, mas essa faixa não significa que todas as versões foram testadas. Confirme sua versão com a KVN antes de comprar." },
-  { question: "Como instalo e começo a usar?", answer: "No Windows, feche o Premiere e execute o instalador. Depois, abra Janela > Extensões > KVN Console - Atalhos, escolha a tecla e conclua a configuração. Na versão atual do instalador, os menus ainda aparecem como KVN Console. No Mac, siga a instalação manual da extensão e configure o atalho no sistema." },
-  { question: "Preciso de uma chave de ativação?", answer: "A distribuição atual usa instalação da extensão, sem chave de acesso. O acesso é pessoal: você pode instalar nos seus computadores, mas não redistribuir o plugin." },
-  { question: "O pagamento é único? Como recebo o produto?", answer: "Sim. O valor é R$ 39,90, em pagamento único, com acesso vitalício e sem mensalidade. A entrega e as orientações de instalação são enviadas por e-mail e WhatsApp, conforme o fluxo de compra da KVN." },
-  { question: "O WIZZZARD adiciona efeitos novos ao Premiere?", answer: "O WIZZZARD acessa os efeitos e transições do Premiere." },
-  { question: "Como funcionam o suporte e as atualizações?", answer: "Fale com a KVN pelo e-mail contact@kvnlira.com para dúvidas de instalação, compatibilidade e uso. Consulte também as condições de atualização e garantia da versão que você está adquirindo; não há promessa de atualizações futuras ilimitadas nesta oferta." },
-  { question: "Preciso comprar o Copy & Pasta ou o Safe Area?", answer: "Não. O WIZZZARD pode ser adquirido e usado sozinho. Copy & Pasta e Safe Area são complementos opcionais: você decide se deseja adicioná-los quando as ofertas adicionais estiverem disponíveis no checkout." },
+  {
+    question: "Quais versões do Premiere Pro são compatíveis?",
+    answer:
+      "O plugin indica Premiere Pro 14 ou superior com CEP 9 ou superior. Nem todas as versões foram testadas. Confirme a sua com a KVN.",
+  },
+  {
+    question: "Funciona no Windows e no Mac?",
+    answer:
+      "Sim. No Windows, o instalador inclui o auxiliar de atalhos. No macOS, você configura o atalho nos Atalhos de Apps.",
+  },
+  {
+    question: "Como recebo o WIZZZARD?",
+    answer:
+      "Você recebe os arquivos e o guia de instalação por e-mail e WhatsApp.",
+  },
+  {
+    question: "Como faço a instalação?",
+    answer:
+      "Feche o Premiere. No Windows, execute o instalador. No Mac, siga o guia de instalação manual. Reabra o Premiere e configure seu atalho.",
+  },
+  {
+    question: "Existe mensalidade?",
+    answer: "Não. Você paga R$ 39,90 uma única vez e tem acesso vitalício.",
+  },
+  {
+    question: "Posso instalar em mais de um computador?",
+    answer:
+      "Sim. A licença é pessoal e vale para os seus computadores, sem chave de ativação.",
+  },
+  {
+    question: "As atualizações estão incluídas?",
+    answer:
+      "Consulte a KVN antes da compra para confirmar quais atualizações estão incluídas na sua licença.",
+  },
+  {
+    question: "Onde consigo suporte?",
+    answer:
+      "Envie sua dúvida para contact@kvnlira.com com a versão do Premiere e o sistema que você usa.",
+  },
+  {
+    question: "Preciso do Copy & Pasta ou do Safe Area?",
+    answer: "Não. Ambos são opcionais e o WIZZZARD funciona sozinho.",
+  },
 ];
