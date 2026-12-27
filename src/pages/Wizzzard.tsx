@@ -363,12 +363,11 @@ export default function Wizzzard() {
         <section id="vault" className="vault">
           <div className="wrap grid">
             <div className="vault-copy">
-              <div className="label">PLUGIN 100% GRATUITO</div>
-              <h2>KVN Vault</h2>
-              <h3>Sua biblioteca dentro do Premiere Pro.</h3>
+              <h2>Quer testar os plugins KVN?</h2>
+              <h3>O KVN Vault é <strong>100% gratuito.</strong></h3>
               <p>
-                Organize suas transições, efeitos sonoros (SFX), memes e outros
-                arquivos em pastas. Busque pelo nome, confira a prévia e
+                Organize transições, efeitos sonoros (SFX), memes e outros
+                arquivos em uma biblioteca dentro do Premiere Pro. Busque pelo nome, confira a prévia e
                 adicione o que quiser à timeline.
               </p>
               <a

@@ -303,16 +303,13 @@ body.kvn-storefront-active {
 .wz .vault .vault-copy {
   grid-column: span 5;
 }
-.wz .vault .label {
-  display: inline-block;
-  background: var(--primary);
-  padding: 6px 12px;
-  color: #102008;
-  font-weight: 700;
+.wz .vault h3 strong {
+  color: var(--primary);
+  font-size: inherit;
 }
 .wz .vault h2 {
-  font-size: clamp(46px, 5vw, 76px);
-  margin: 20px 0 12px;
+  font-size: clamp(36px, 4.2vw, 62px);
+  margin-bottom: 20px;
 }
 .wz .vault p {
   max-width: 43ch;
