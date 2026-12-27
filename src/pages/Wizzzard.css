@@ -610,7 +610,7 @@ body.kvn-storefront-active {
   text-wrap: pretty;
 }
 .wz .story h2 b {
-  font: 600 2.78em/0.76 var(--font-display);
+  font: 600 clamp(83.4px, 8.34vw, 127.88px)/0.76 var(--font-display);
   color: var(--primary);
   letter-spacing: -0.08em;
 }
