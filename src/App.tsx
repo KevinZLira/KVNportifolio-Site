@@ -1,5 +1,11 @@
 import { lazy, Suspense, useEffect, useState } from "react";
-import { BrowserRouter, Navigate, Routes, Route, useLocation } from "react-router-dom";
+import {
+  BrowserRouter,
+  Navigate,
+  Routes,
+  Route,
+  useLocation,
+} from "react-router-dom";
 import { SystemProvider, useSystem } from "./state/SystemContext";
 import { TransitionProvider } from "./state/TransitionContext";
 import BootSequence from "./components/Boot/BootSequence";
@@ -13,6 +19,7 @@ import "./App.css";
 
 const Home = lazy(() => import("./pages/Home"));
 const ProjectPage = lazy(() => import("./pages/ProjectPage"));
+const PluginExtras = lazy(() => import("./pages/PluginExtras"));
 const Wizzzard = lazy(() => import("./pages/Wizzzard"));
 
 function PluginRedirect() {
@@ -24,7 +31,9 @@ function AppShell() {
   const { systemState, enterSystem } = useSystem();
   const [navOpen, setNavOpen] = useState(false);
   const location = useLocation();
-  const pluginPage = location.pathname === "/plugins" || location.pathname.startsWith("/plugins/");
+  const pluginPage =
+    location.pathname === "/plugins" ||
+    location.pathname.startsWith("/plugins/");
   const booting = systemState === "BOOT" && !pluginPage;
 
   useEffect(() => {
@@ -36,7 +45,28 @@ function AppShell() {
   }, []);
 
   if (pluginPage) {
-    return <Suspense fallback={<div className="app-loading" role="status">Carregando WIZZZARD…</div>}><Routes><Route path="/plugins/wizzzard" element={<Wizzzard />} /><Route path="*" element={<PluginRedirect />} /></Routes></Suspense>;
+    return (
+      <Suspense
+        fallback={
+          <div className="app-loading" role="status">
+            Carregando WIZZZARD…
+          </div>
+        }
+      >
+        <Routes>
+          <Route
+            path="/plugins/copy-pasta"
+            element={<PluginExtras slug="copy-pasta" />}
+          />
+          <Route
+            path="/plugins/safe-area"
+            element={<PluginExtras slug="safe-area" />}
+          />
+          <Route path="/plugins/wizzzard" element={<Wizzzard />} />
+          <Route path="*" element={<PluginRedirect />} />
+        </Routes>
+      </Suspense>
+    );
   }
 
   return (
@@ -59,11 +89,19 @@ function AppShell() {
         {location.pathname === "/" && <ScrollHUD />}
 
         <main className="app-main" key={location.pathname}>
-          <Suspense fallback={<div className="app-loading" role="status">Carregando…</div>}><Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/work" element={<Home />} />
-            <Route path="/work/:slug" element={<ProjectPage />} />
-          </Routes></Suspense>
+          <Suspense
+            fallback={
+              <div className="app-loading" role="status">
+                Carregando…
+              </div>
+            }
+          >
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/work" element={<Home />} />
+              <Route path="/work/:slug" element={<ProjectPage />} />
+            </Routes>
+          </Suspense>
         </main>
 
         <div className="crt-layer crt-scanlines" />

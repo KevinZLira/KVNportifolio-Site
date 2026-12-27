@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import DemoPlayer from "../components/wizzzard/DemoPlayer";
+import { Extras } from "./PluginExtras";
 import { wizzzard, wizzzardFaq } from "../data/wizzzard";
 import {
+  bundlePrice,
+  getBundleHref,
   getWizzzardPurchaseHref,
   trackWizzzard,
 } from "../lib/wizzzardCommerce";
@@ -22,13 +24,6 @@ const examples = [
       "Volte ao painel e procure de novo o efeito que acabou de usar em outro take.",
     after:
       "Selecione o próximo take e aplique o efeito direto da lista de recentes.",
-  },
-  {
-    task: "Usar uma transição",
-    before:
-      "Abra a pasta de transições e procure a que você usa em todos os vídeos.",
-    after:
-      "Salve a transição nos favoritos uma vez. No próximo corte, escolha direto da sua lista.",
   },
 ];
 
@@ -94,12 +89,17 @@ function Buy({ href, placement }: { href: string; placement: string }) {
 }
 
 export default function Wizzzard() {
-  const { search } = useLocation();
+  const { search, hash } = useLocation();
+  useEffect(() => {
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
+  }, [hash]);
   const [example, setExample] = useState(examples[0]);
+  const plansRef = useRef<HTMLElement>(null);
   const heroRef = useRef<HTMLElement>(null);
   const [stickyVisible, setStickyVisible] = useState(false);
   const [zoom, setZoom] = useState(false);
   const purchaseHref = useMemo(() => getWizzzardPurchaseHref(search), [search]);
+  const bundleHref = useMemo(() => getBundleHref(search), [search]);
   const checkoutAvailable = purchaseHref.startsWith("https:");
 
   useEffect(() => {
@@ -125,14 +125,16 @@ export default function Wizzzard() {
   useEffect(() => {
     const hero = heroRef.current;
     if (!hero) return;
-    const observer = new IntersectionObserver(
-      ([entry]) =>
-        setStickyVisible(
-          !entry.isIntersecting && entry.boundingClientRect.bottom < 0,
-        ),
-      { threshold: 0 },
-    );
+    const plans = plansRef.current;
+    if (!plans) return;
+    const observer = new IntersectionObserver(() => {
+      setStickyVisible(
+        hero.getBoundingClientRect().bottom <= 0 &&
+          plans.getBoundingClientRect().top >= window.innerHeight,
+      );
+    });
     observer.observe(hero);
+    observer.observe(plans);
     return () => observer.disconnect();
   }, []);
 
@@ -235,7 +237,14 @@ export default function Wizzzard() {
         <section className="wrap" id="recursos">
           <article className="grid story">
             <div>
-              <h2>Busque pelo nome.</h2>
+              <h2>
+                <b>1</b>
+                <span>
+                  Busque
+                  <br />
+                  pelo nome.
+                </span>
+              </h2>
               <p>
                 Quer desfocar um rosto? Digite “desfoque” e aplique o efeito no
                 clipe selecionado. Seus painéis ficam no lugar.
@@ -247,10 +256,15 @@ export default function Wizzzard() {
           </article>
           <article className="grid story reverse">
             <div>
-              <h2>Repita o efeito no próximo take.</h2>
+              <h2>
+                <b>2</b>
+                <span>
+                  Escolha qualquer outro efeito muito mais rapidamente.
+                </span>
+              </h2>
               <p>
-                Escolha o último efeito nos recentes. Se ele faz parte de toda
-                edição, marque a estrela para guardar nos favoritos.
+                Os efeitos recentes aparecem primeiro na busca. Para repetir um
+                deles em outro clipe, basta selecionar o efeito na lista.
               </p>
             </div>
             <figure>
@@ -259,7 +273,13 @@ export default function Wizzzard() {
           </article>
           <article className="grid story">
             <div>
-              <h2>Você escolhe a tecla.</h2>
+              <h2>
+                <b>3</b>
+                <span>
+                  Você escolhe
+                  <br />a tecla.
+                </span>
+              </h2>
               <p>
                 Defina uma tecla ou combinação para abrir a busca sem mudar os
                 atalhos que já usa.
@@ -345,47 +365,8 @@ export default function Wizzzard() {
         </section>
         <section className="wrap extras" id="complementos">
           <h2>Complete seu workflow.</h2>
-          <p>
-            Conheça os adicionais opcionais da KVN. O WIZZZARD funciona sozinho.
-          </p>
-          <div className="grid">
-            <article>
-              <DemoPlayer
-                placement="copy"
-                videoId={wizzzard.copyVideoId}
-                title="Copy & Pasta no Premiere"
-              />
-              <h3>Copy &amp; Pasta</h3>
-              <p>
-                Copie uma imagem do navegador e cole na timeline. Pule a etapa
-                de salvar e importar o arquivo manualmente.
-              </p>
-            </article>
-            <article>
-              <div className="safe">
-                <img
-                  src={wizzzard.safeAreaImage}
-                  width="380"
-                  height="1025"
-                  loading="lazy"
-                  alt="Guias para Instagram Reels e TikTok no painel Safe Area"
-                />
-              </div>
-              <h3>Safe Area</h3>
-              <p>
-                Confira se a interface do Reels ou do TikTok vai cobrir seus
-                textos. Ajuste a posição e oculte as guias antes de exportar.
-              </p>
-            </article>
-          </div>
-          <div className="row end">
-            <p>
-              {checkoutAvailable
-                ? "No checkout, você decide quais adicionais incluir."
-                : "Se quiser um adicional, peça os valores por e-mail."}
-            </p>
-            <Buy href={purchaseHref} placement="extras" />
-          </div>
+          <p>Conheça as outras ferramentas da KVN para o Premiere Pro.</p>
+          <Extras />
         </section>
         <section id="duvidas" className="wrap grid">
           <div>
@@ -401,18 +382,87 @@ export default function Wizzzard() {
             ))}
           </div>
         </section>
-        <section className="tone">
-          <div className="wrap grid closing">
-            <div>
-              <h2>Seu próximo efeito, direto na timeline.</h2>
-              <div className="row action">
-                <Buy href={purchaseHref} placement="final" />
+        <section
+          className="tone"
+          id="comprar"
+          ref={plansRef}
+          aria-label="Ofertas KVN"
+        >
+          <div className="wrap grid plans">
+            <article className="plan">
+              <div className="label">OFERTA INDIVIDUAL</div>
+              <h2>WIZZZARD</h2>
+              <p>Aplique efeitos e transições sem sair da timeline.</p>
+              <div className="cost">
                 <Promo />
+                <b>
+                  Economize{" "}
+                  {reais.format(wizzzard.originalPrice - wizzzard.price)}
+                </b>
               </div>
-              <small>Pagamento único · Acesso vitalício</small>
-            </div>
-            <Capture view="palette" />
+              <ul>
+                <li>Busca pelo nome do efeito ou da transição</li>
+                <li>Favoritos e efeitos recentes</li>
+                <li>Tecla ou combinação à sua escolha</li>
+              </ul>
+              <small>
+                Pagamento único · Acesso vitalício
+                <br />
+                Guia de instalação para Windows e macOS
+              </small>
+              <Buy href={purchaseHref} placement="final" />
+            </article>
+            <article className="plan bundle">
+              <div className="label">COMBO KVN</div>
+              <h2>TODOS OS PLUGINS KVN</h2>
+              <p>Dos efeitos ao enquadramento, tudo no Premiere Pro.</p>
+              <div className="cost">
+                <div className="promo">
+                  <span>Combo completo</span>
+                  <strong>{reais.format(bundlePrice)}</strong>
+                </div>
+                <b>
+                  Só {reais.format(bundlePrice - wizzzard.price)} a mais que o
+                  WIZZZARD
+                </b>
+              </div>
+              <ul>
+                <li>
+                  <b>WIZZZARD</b> Aplique efeitos e transições pelo teclado.
+                </li>
+                <li>
+                  <b>Copy &amp; Pasta</b> Cole imagens direto na timeline.
+                </li>
+                <li>
+                  <b>Safe Area</b> Confira as margens de Reels e TikTok.
+                </li>
+              </ul>
+              <small>
+                Pagamento único · Acesso vitalício
+                <br />
+                Guia de instalação para Windows e macOS
+              </small>
+              <a
+                className="buy"
+                href={bundleHref}
+                onClick={() =>
+                  trackWizzzard("checkout_click", {
+                    placement: "bundle",
+                    product_id: "combo-kvn",
+                    value: bundlePrice,
+                    destination: "email",
+                  })
+                }
+              >
+                Quero todos os plugins
+              </a>
+            </article>
           </div>
+          <small className="order-note">
+            {checkoutAvailable
+              ? "Solicite o combo por e-mail."
+              : "Escolha uma opção para abrir o pedido no seu aplicativo de e-mail."}
+          </small>
         </section>
       </main>
       <footer className="wrap row">
