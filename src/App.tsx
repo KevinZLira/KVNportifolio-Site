@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { lazy, Suspense, useEffect, useState } from "react";
+import { BrowserRouter, Navigate, Routes, Route, useLocation } from "react-router-dom";
 import { SystemProvider, useSystem } from "./state/SystemContext";
 import { TransitionProvider } from "./state/TransitionContext";
 import BootSequence from "./components/Boot/BootSequence";
@@ -9,11 +9,16 @@ import NavOverlay from "./components/System/NavOverlay";
 import SystemToaster from "./components/System/SystemToaster";
 import RandomEvents from "./components/System/RandomEvents";
 import ScrollHUD from "./components/System/ScrollHUD";
-import Home from "./pages/Home";
-import ProjectPage from "./pages/ProjectPage";
-import Plugins from "./pages/Plugins";
-import PluginDetail from "./pages/PluginDetail";
 import "./App.css";
+
+const Home = lazy(() => import("./pages/Home"));
+const ProjectPage = lazy(() => import("./pages/ProjectPage"));
+const Wizzzard = lazy(() => import("./pages/Wizzzard"));
+
+function PluginRedirect() {
+  const { search } = useLocation();
+  return <Navigate to={`/plugins/wizzzard${search}`} replace />;
+}
 
 function AppShell() {
   const { systemState, enterSystem } = useSystem();
@@ -29,6 +34,10 @@ function AppShell() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
+
+  if (pluginPage) {
+    return <Suspense fallback={<div className="app-loading" role="status">Carregando WIZZZARD…</div>}><Routes><Route path="/plugins/wizzzard" element={<Wizzzard />} /><Route path="*" element={<PluginRedirect />} /></Routes></Suspense>;
+  }
 
   return (
     <>
@@ -50,13 +59,11 @@ function AppShell() {
         {location.pathname === "/" && <ScrollHUD />}
 
         <main className="app-main" key={location.pathname}>
-          <Routes>
+          <Suspense fallback={<div className="app-loading" role="status">Carregando…</div>}><Routes>
             <Route path="/" element={<Home />} />
             <Route path="/work" element={<Home />} />
             <Route path="/work/:slug" element={<ProjectPage />} />
-            <Route path="/plugins" element={<Plugins />} />
-            <Route path="/plugins/:slug" element={<PluginDetail />} />
-          </Routes>
+          </Routes></Suspense>
         </main>
 
         <div className="crt-layer crt-scanlines" />
